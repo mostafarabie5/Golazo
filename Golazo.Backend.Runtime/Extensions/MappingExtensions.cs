@@ -1,0 +1,15 @@
+﻿using Golazo.Backend.Runtime.Mapping;
+
+namespace Golazo.Backend.Runtime.Extensions
+{
+    public static class MappingExtensions
+    {
+        public static void RegisterMappingProfiles(this IServiceCollection services)
+        {
+            services.AddAutoMapper(cfg =>
+            {
+                cfg.AddProfile<AppUserMapping>();
+            });
+        }
+    }
+}

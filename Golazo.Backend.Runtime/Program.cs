@@ -1,0 +1,148 @@
+using DotNetEnv;
+using Golazo.Backend.Application.Utils;
+using Golazo.Backend.Domain.Settings;
+using Golazo.Backend.Infrastructure;
+using Golazo.Backend.Presentation.Controllers;
+using Golazo.Backend.Presentation.Middlewares;
+using Golazo.Backend.Runtime.Extensions;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
+using Serilog;
+using System.Reflection;
+using System.Text.Json.Serialization;
+
+var builder = WebApplication.CreateBuilder(args);
+
+#region Environment Variable
+
+Env.Load();
+builder.Configuration.AddEnvironmentVariables();
+
+#endregion
+
+#region App Settings & Configuration
+
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
+builder.Services.Configure<PostgresSettings>(builder.Configuration.GetSection("Postgres"));
+
+#endregion
+
+#region Serilog
+
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .Enrich.FromLogContext()
+    .Enrich.WithCorrelationId()
+    .WriteTo.Async(a => a.Console(
+    outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] [RequestId: {CorrelationId}] {Message:lj}{NewLine}{Exception}")
+    )
+    .WriteTo.Async(a => a.File(
+    $"logs/{DateTime.Now.ToString("yyyy-MM-dd")}.txt",
+    rollingInterval: RollingInterval.Day,
+    outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] [RequestId: {CorrelationId}] {Message:lj}{NewLine}{Exception}"),
+    blockWhenFull: true
+    )
+    .CreateLogger();
+
+builder.Host.UseSerilog();
+
+#endregion
+
+builder.Services.RegisterApiVersioning();
+builder.Services.RegisterUseCases();
+builder.Services.RegisterRepositories();
+builder.Services.RegisterServices();
+builder.Services.RegisterMappingProfiles();
+
+var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? throw new Exception("Jwt Settings are missing");
+builder.Services.RegisterAuthentication(jwtSettings);
+
+var postgreSettings = builder.Configuration.GetSection("Postgres").Get<PostgresSettings>() ?? throw new Exception("Postgres Settings are missing");
+string connectionString = $"Host={postgreSettings.Host};Port={postgreSettings.Port};Database={postgreSettings.DB};Username={postgreSettings.User};Password={postgreSettings.Password}";
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseNpgsql(connectionString,
+    npgsqlOptions =>
+    {
+        npgsqlOptions.EnableRetryOnFailure(5); // retry 5 times
+        npgsqlOptions.CommandTimeout(180);
+    }));
+
+builder.Services.AddControllers()
+    .AddXmlSerializerFormatters()
+    .AddApplicationPart(typeof(AuthController).GetTypeInfo().Assembly)
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v-all", new OpenApiInfo
+    {
+        Title = "Golazo",
+        Version = "v-all"
+    });
+    options.OperationFilter<AuthorizeCheckOperationFilter>();
+    options.UseOneOfForPolymorphism();
+
+    options.DocInclusionPredicate((docName, apiDesc) => true);
+    var presentationXml = $"{typeof(AuthController).Assembly.GetName().Name}.xml";
+    options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, presentationXml));
+});
+
+#region CORS
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend",
+        policy =>
+        {
+            policy.WithOrigins("")
+                  .AllowAnyMethod()
+                  .AllowAnyHeader()
+                  .AllowCredentials();
+        });
+});
+
+#endregion
+
+var app = builder.Build();
+
+#region Apply Migration Automatically
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    dbContext.Database.Migrate();
+}
+
+#endregion
+
+#region Request Pipeline 
+
+app.UseSerilogRequestLogging();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v-all/swagger.json", "Golazo");
+    });
+}
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseHttpsRedirection();
+
+app.UseCors("AllowFrontend");
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+#endregion
+
+app.Run();

@@ -1,0 +1,7 @@
+.vs/
+.github/
+*/bin
+*/obj
+Golazo.Backend.Infrastructure/Migrations
+Golazo.Backend.Runtime/.env
+Golazo.Backend.Runtime/Logs
