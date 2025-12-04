@@ -1,0 +1,15 @@
+﻿using Golazo.Backend.Domain.Enums;
+using Microsoft.AspNetCore.Identity;
+
+namespace Golazo.Backend.Domain.Entities
+{
+    public class AppUser : IdentityUser<Guid>
+    {
+        public string FirstName { get; set; } = null!;
+        public string LastName { get; set; } = null!;
+        public DateOnly BirthDate { get; set; }
+        public Gender Gender { get; set; }
+        public string City { get; set; } = null!;
+        public string? Address { get; set; }
+    }
+}

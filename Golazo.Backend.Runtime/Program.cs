@@ -2,6 +2,7 @@ using DotNetEnv;
 using Golazo.Backend.Application.Utils;
 using Golazo.Backend.Domain.Settings;
 using Golazo.Backend.Infrastructure;
+using Golazo.Backend.Infrastructure.Seeds;
 using Golazo.Backend.Presentation.Controllers;
 using Golazo.Backend.Presentation.Middlewares;
 using Golazo.Backend.Runtime.Extensions;
@@ -49,13 +50,20 @@ builder.Host.UseSerilog();
 #endregion
 
 builder.Services.RegisterApiVersioning();
+
 builder.Services.RegisterUseCases();
 builder.Services.RegisterRepositories();
 builder.Services.RegisterServices();
+
+builder.Services.RegisterIdentity();
+
 builder.Services.RegisterMappingProfiles();
+builder.Services.RegisterSeeder();
 
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? throw new Exception("Jwt Settings are missing");
 builder.Services.RegisterAuthentication(jwtSettings);
+
+# region Configure Database
 
 var postgreSettings = builder.Configuration.GetSection("Postgres").Get<PostgresSettings>() ?? throw new Exception("Postgres Settings are missing");
 string connectionString = $"Host={postgreSettings.Host};Port={postgreSettings.Port};Database={postgreSettings.DB};Username={postgreSettings.User};Password={postgreSettings.Password}";
@@ -67,7 +75,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         npgsqlOptions.EnableRetryOnFailure(5); // retry 5 times
         npgsqlOptions.CommandTimeout(180);
     }));
+#endregion
 
+# region Register Controllers
 builder.Services.AddControllers()
     .AddXmlSerializerFormatters()
     .AddApplicationPart(typeof(AuthController).GetTypeInfo().Assembly)
@@ -75,6 +85,10 @@ builder.Services.AddControllers()
     {
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     });
+
+#endregion
+
+# region  Configure Swagger Documentation
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -91,6 +105,8 @@ builder.Services.AddSwaggerGen(options =>
     var presentationXml = $"{typeof(AuthController).Assembly.GetName().Name}.xml";
     options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, presentationXml));
 });
+
+#endregion
 
 #region CORS
 
@@ -120,6 +136,13 @@ using (var scope = app.Services.CreateScope())
 
 #endregion
 
+#region Seed database
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
+    await seeder.ExecuteAsync();
+}
+#endregion
 #region Request Pipeline 
 
 app.UseSerilogRequestLogging();

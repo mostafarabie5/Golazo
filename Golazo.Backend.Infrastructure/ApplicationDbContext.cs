@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Golazo.Backend.Infrastructure
 {
-    public class ApplicationDbContext : IdentityDbContext
+    public class ApplicationDbContext : IdentityDbContext<AppUser, AppRole, Guid>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
        : base(options) { }
@@ -14,7 +14,5 @@ namespace Golazo.Backend.Infrastructure
             base.OnModelCreating(builder);
             builder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
         }
-
-        public DbSet<Event> Events { get; set; }
     }
 }

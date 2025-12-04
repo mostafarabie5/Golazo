@@ -1,9 +1,12 @@
 ﻿using Asp.Versioning;
 using Golazo.Backend.Application.Interfaces;
 using Golazo.Backend.Application.UseCases;
+using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Interfaces;
 using Golazo.Backend.Domain.Settings;
+using Golazo.Backend.Infrastructure;
 using Golazo.Backend.Infrastructure.Repositories;
+using Golazo.Backend.Infrastructure.Seeds;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -15,7 +18,6 @@ namespace Golazo.Backend.Runtime.Extensions
         public static void RegisterUseCases(this IServiceCollection services)
         {
             services.AddScoped<IAuthUseCase, AuthUseCase>();
-            services.AddScoped<IEventUseCase, EventUseCase>();
         }
         public static void RegisterServices(this IServiceCollection services)
         {
@@ -23,7 +25,6 @@ namespace Golazo.Backend.Runtime.Extensions
         public static void RegisterRepositories(this IServiceCollection services)
         {
             services.AddScoped<IUnitOfWork, UnitOfWork>();
-            services.AddScoped<IEventRepository, EventRepository>();
         }
         public static void RegisterAuthentication(this IServiceCollection services, JwtSettings jwtSettings)
         {
@@ -59,6 +60,34 @@ namespace Golazo.Backend.Runtime.Extensions
                     options.GroupNameFormat = "'v'VVV";
                     options.SubstituteApiVersionInUrl = true;
                 });
+        }
+        public static void RegisterIdentity(this IServiceCollection services)
+        {
+            services.AddIdentity<AppUser, AppRole>(options =>
+            {
+                #region Configure Password
+                options.Password.RequireDigit = true;
+                options.Password.RequireLowercase = true;
+                options.Password.RequireNonAlphanumeric = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequiredLength = 8;
+                #endregion
+
+                #region Configure Email
+                options.User.RequireUniqueEmail = true;
+                #endregion
+
+                #region Configure SignIn
+                options.SignIn.RequireConfirmedEmail = true;
+                #endregion
+            })
+                .AddEntityFrameworkStores<ApplicationDbContext>();
+
+        }
+        public static void RegisterSeeder(this IServiceCollection services)
+        {
+            services.AddScoped<DatabaseSeeder>();
+            services.AddScoped<RoleSeeder>();
         }
     }
 }
