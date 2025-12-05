@@ -1,5 +1,5 @@
 ﻿using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Dtos.Auth;
+using Golazo.Backend.Application.Dtos;
 
 namespace Golazo.Backend.Application.Interfaces
 {

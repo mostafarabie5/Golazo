@@ -1,8 +1,5 @@
 ﻿using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Dtos.Auth;
-using Golazo.Backend.Application.Dtos.User;
-using Golazo.Backend.Application.Exceptions;
 using Golazo.Backend.Application.Interfaces;
 using Golazo.Backend.Application.Utils;
 using Golazo.Backend.Domain.Entities;
@@ -11,7 +8,6 @@ using Golazo.Backend.Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Org.BouncyCastle.Crypto.Macs;
 
 namespace Golazo.Backend.Application.UseCases
 {

@@ -6,10 +6,9 @@ using Golazo.Backend.Presentation.ViewModels;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Presentation.Responses;
-using Golazo.Backend.Presentation.Responses.Auth;
-using System.Net;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Golazo.Backend.Presentation.Controllers
 {
@@ -68,11 +67,23 @@ namespace Golazo.Backend.Presentation.Controllers
                 SameSite = SameSiteMode.Strict
             };
 
-            HttpContext.Response.Cookies.Append("jwt", resultDto.Token!, cookie);
+            HttpContext.Response.Cookies.Append("AccessToken", resultDto.Token!, cookie);
             return Ok(ApiResponse<UserInfoResponse>.SuccessResponse(
                 "Login Successfully",
                 StatusCodes.Status200OK,
                 _mapper.Map<UserInfoResponse>(resultDto)));
+        }
+
+        [Authorize]
+        [HttpPost("logout")]
+        [Consumes("application/json")]
+        [Produces("application/json")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
+        public IActionResult Logout()
+        {
+            HttpContext.Response.Cookies.Delete("AccessToken");
+            return Ok();
         }
     }
 }

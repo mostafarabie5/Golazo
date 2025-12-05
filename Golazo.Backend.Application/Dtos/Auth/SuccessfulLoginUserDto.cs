@@ -1,6 +1,6 @@
 ﻿using Golazo.Backend.Domain.Enums;
 
-namespace Golazo.Backend.Application.Dtos.Auth
+namespace Golazo.Backend.Application.Dtos
 {
     public class SuccessfulLoginUserDto
     {

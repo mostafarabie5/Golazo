@@ -1,6 +1,6 @@
 ﻿using Golazo.Backend.Domain.Enums;
 
-namespace Golazo.Backend.Presentation.Responses.Auth
+namespace Golazo.Backend.Presentation.Responses
 {
     public class SignUpResponse
     {
