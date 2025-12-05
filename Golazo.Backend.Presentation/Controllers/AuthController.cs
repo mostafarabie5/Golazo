@@ -9,6 +9,7 @@ using Golazo.Backend.Presentation.Responses;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Authorization;
+using Golazo.Backend.Presentation.ViewModels.Auth;
 
 namespace Golazo.Backend.Presentation.Controllers
 {
@@ -52,10 +53,9 @@ namespace Golazo.Backend.Presentation.Controllers
         [Produces("application/json")]
         [ProducesResponseType<UserInfoResponse>(StatusCodes.Status200OK)]
         [MapToApiVersion(1)]
-
         public async Task<IActionResult> Login(LoginUserVM body)
         {
-            var resultDto = await _authUseCase.LoginUser(_mapper.Map<LoginUserDto>(body));
+            var resultDto = await _authUseCase.LoginUserAsync(_mapper.Map<LoginUserDto>(body));
 
             int expiredDuration = _configuration.GetValue<int>("Tokens:AuthTokenDays");
 
@@ -72,6 +72,46 @@ namespace Golazo.Backend.Presentation.Controllers
                 "Login Successfully",
                 StatusCodes.Status200OK,
                 _mapper.Map<UserInfoResponse>(resultDto)));
+        }
+
+
+        [HttpPatch("confirm-email")]
+        [Consumes("application/json")]
+        [Produces("application/json")]
+        [ProducesResponseType<UserInfoResponse>(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> ConfirmEmail(ConfirmEmailVm body)
+        {
+            var resultDto = await _authUseCase.ConfirmEmailAsync(_mapper.Map<ConfirmEmailDto>(body));
+            int expiredDuration = _configuration.GetValue<int>("Tokens:AuthTokenDays");
+
+            var cookie = new CookieOptions
+            {
+                HttpOnly = true,
+                Expires = DateTimeOffset.UtcNow.AddDays(expiredDuration),
+                Secure = true,
+                SameSite = SameSiteMode.Strict
+            };
+
+            HttpContext.Response.Cookies.Append("AccessToken", resultDto.Token!, cookie);
+            return Ok(ApiResponse<UserInfoResponse>.SuccessResponse(
+                "Confirming Email Successfully",
+                StatusCodes.Status200OK,
+                _mapper.Map<UserInfoResponse>(resultDto)));
+        }
+
+        [HttpPatch("resend_verification-code")]
+        [Consumes("application/json")]
+        [Produces("application/json")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> ResendEmailVerificationCode(ResendEmailVerificationCodeVm body)
+        {
+            await _authUseCase.ResendVerificationEmailAsync(body.Email);
+
+            return Ok(ApiResponse<UserInfoResponse>.SuccessResponse(
+                "Email Verification Code have been sent",
+                StatusCodes.Status200OK));
         }
 
         [Authorize]

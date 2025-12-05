@@ -7,6 +7,7 @@ namespace Golazo.Backend.Presentation.ViewModels
         public string? Email { get; set; }
         [EmailOrUsernameLogin]
         public string? UserName { get; set; }
+        [Required(ErrorMessage = "Password is required")]
         public string Password { get; set; } = null!;
     }
 

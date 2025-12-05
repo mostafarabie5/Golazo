@@ -1,11 +1,12 @@
 ﻿using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Dtos;
 
 namespace Golazo.Backend.Application.Interfaces
 {
     public interface IAuthUseCase
     {
         Task<SignUpDto> RegisterFanAsync(SignUpDto signUpDto);
-        Task<SuccessfulLoginUserDto> LoginUser(LoginUserDto loginUserDto);
+        Task<SuccessfulLoginUserDto> LoginUserAsync(LoginUserDto loginUserDto);
+        Task<SuccessfulLoginUserDto> ConfirmEmailAsync(ConfirmEmailDto confirmEmailDto);
+        Task ResendVerificationEmailAsync(string email);
     }
 }

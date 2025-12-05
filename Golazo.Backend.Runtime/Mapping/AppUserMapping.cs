@@ -14,6 +14,7 @@ namespace Golazo.Backend.Runtime.Mapping
 
             CreateMap<SignUpVM, SignUpDto>();
             CreateMap<LoginUserVM, LoginUserDto>();
+            CreateMap<ConfirmEmailVm, ConfirmEmailDto>();
 
             #endregion
 
