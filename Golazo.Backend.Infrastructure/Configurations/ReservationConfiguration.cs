@@ -23,7 +23,7 @@ namespace Golazo.Backend.Infrastructure.Configurations
             builder.HasOne(p => p.User)
                 .WithMany(p => p.Reservations)
                 .HasForeignKey(p => p.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(p => p.Seat)
                 .WithMany(p => p.Reservations)

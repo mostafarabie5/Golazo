@@ -22,5 +22,6 @@ namespace Golazo.Backend.Infrastructure
         public DbSet<Stadium> Stadiums { get; set; }
         public DbSet<Match> Matches { get; set; }
         public DbSet<Reservation> Reservations { get; set; }
+        public DbSet<Otp> Otps { get; set; }
     }
 }

@@ -229,6 +229,47 @@ namespace Golazo.Backend.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Otp", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("ExpireAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsValid")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("UserId", "IsValid");
+
+                    b.ToTable("Otps");
+                });
+
             modelBuilder.Entity("Golazo.Backend.Domain.Entities.Referee", b =>
                 {
                     b.Property<Guid>("Id")
@@ -523,6 +564,17 @@ namespace Golazo.Backend.Infrastructure.Migrations
                     b.Navigation("Stadium");
                 });
 
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Otp", b =>
+                {
+                    b.HasOne("Golazo.Backend.Domain.Entities.AppUser", "User")
+                        .WithMany("Otps")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Golazo.Backend.Domain.Entities.Reservation", b =>
                 {
                     b.HasOne("Golazo.Backend.Domain.Entities.Match", "Match")
@@ -540,7 +592,7 @@ namespace Golazo.Backend.Infrastructure.Migrations
                     b.HasOne("Golazo.Backend.Domain.Entities.AppUser", "User")
                         .WithMany("Reservations")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Match");
@@ -625,6 +677,8 @@ namespace Golazo.Backend.Infrastructure.Migrations
 
             modelBuilder.Entity("Golazo.Backend.Domain.Entities.AppUser", b =>
                 {
+                    b.Navigation("Otps");
+
                     b.Navigation("Reservations");
                 });
 

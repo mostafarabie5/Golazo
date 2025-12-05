@@ -13,5 +13,6 @@ namespace Golazo.Backend.Domain.Entities
         public string? Address { get; set; }
 
         public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+        public ICollection<Otp> Otps { get; set; } = new List<Otp>();
     }
 }

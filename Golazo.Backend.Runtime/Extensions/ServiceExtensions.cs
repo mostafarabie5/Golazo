@@ -1,5 +1,6 @@
 ﻿using Asp.Versioning;
 using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.Services;
 using Golazo.Backend.Application.UseCases;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Interfaces;
@@ -8,6 +9,7 @@ using Golazo.Backend.Infrastructure;
 using Golazo.Backend.Infrastructure.Repositories;
 using Golazo.Backend.Infrastructure.Seeds;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
@@ -21,10 +23,14 @@ namespace Golazo.Backend.Runtime.Extensions
         }
         public static void RegisterServices(this IServiceCollection services)
         {
+            services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IJwtService, JwtService>();
         }
         public static void RegisterRepositories(this IServiceCollection services)
         {
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IOtpRepository, OtpRepository>();
         }
         public static void RegisterAuthentication(this IServiceCollection services, JwtSettings jwtSettings)
         {
@@ -32,17 +38,21 @@ namespace Golazo.Backend.Runtime.Extensions
             {
                 auth.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
                 auth.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+                auth.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
             }).AddJwtBearer(options =>
             {
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = jwtSettings.ValidateIssuer,
                     ValidateAudience = jwtSettings.ValidateAudience,
-                    ValidAudience = jwtSettings.ValidAudience,
-                    ValidIssuer = jwtSettings.ValidIssuer,
-                    RequireExpirationTime = jwtSettings.RequireExpirationTime,
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
+                    ValidateLifetime = true,
                     ValidateIssuerSigningKey = true,
+
+                    ValidIssuer = jwtSettings.ValidIssuer,
+                    ValidAudience = jwtSettings.ValidAudience,
+                    RequireExpirationTime = jwtSettings.RequireExpirationTime,
+                    
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
                 };
             });
         }
