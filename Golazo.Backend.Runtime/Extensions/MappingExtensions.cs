@@ -10,6 +10,7 @@ namespace Golazo.Backend.Runtime.Extensions
             {
                 cfg.AddProfile<AppUserMapping>();
                 cfg.AddProfile<AdminMapping>();
+                cfg.AddProfile<RefereeMapping>();
             });
         }
     }

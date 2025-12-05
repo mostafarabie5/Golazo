@@ -22,6 +22,7 @@ namespace Golazo.Backend.Runtime.Extensions
         {
             services.AddScoped<IAuthUseCase, AuthUseCase>();
             services.AddScoped<IAdminUseCase, AdminUseCase>();
+            services.AddScoped<IRefereeUseCase, RefereeUseCase>();
         }
         public static void RegisterServices(this IServiceCollection services)
         {
@@ -33,6 +34,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IOtpRepository, OtpRepository>();
+            services.AddScoped<IRefereeRepository, RefereeRepository>();
         }
         public static void RegisterAuthentication(this IServiceCollection services, JwtSettings jwtSettings)
         {

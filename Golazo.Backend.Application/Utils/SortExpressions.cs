@@ -20,6 +20,16 @@ namespace Golazo.Backend.Application.Utils
                 _ => u => u.CreatedAt,
             };
         }
+        public static Expression<Func<Referee, object>> OrderReferees(RefereeOrderBy? orderBy)
+        {
+            return orderBy switch
+            {
+                RefereeOrderBy.Name => r => r.Name,
+                RefereeOrderBy.International => r => r.IsInternational,
+                RefereeOrderBy.CreatedAt => r => r.CreatedAt,
+                _ => r => r.Name
+            };
+        }
     }
 }
 
