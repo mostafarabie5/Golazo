@@ -43,5 +43,12 @@ namespace Golazo.Backend.Application.Services
             builder.HtmlBody = emailBody;
             await SendEmailAsync(toEmail, subject, builder);
         }
+        public async Task SendAdminApprovalEmail(string toEmail, string emailBody)
+        {
+            var subject = "Account Approval Notification - Golazo Platform (EFA Match Reservation)";
+            var builder = new BodyBuilder();
+            builder.HtmlBody = emailBody;
+            await SendEmailAsync(toEmail, subject, builder);
+        }
     }
 }

@@ -9,6 +9,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddAutoMapper(cfg =>
             {
                 cfg.AddProfile<AppUserMapping>();
+                cfg.AddProfile<AdminMapping>();
             });
         }
     }

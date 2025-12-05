@@ -32,18 +32,32 @@ namespace Golazo.Backend.Presentation.Controllers
             _configuration = configuration;
         }
 
-        [HttpPost("signup")]
+        [HttpPost("signup-fan")]
         [Consumes("application/json")]
         [Produces("application/json")]
         [ProducesResponseType<SignUpResponse>(StatusCodes.Status201Created)]
         [MapToApiVersion(1)]
-
-        public async Task<IActionResult> SignUP(SignUpVM body)
+        public async Task<IActionResult> RegisterFanUser(SignUpVM body)
         {
             var signupDto = await _authUseCase.RegisterFanAsync(_mapper.Map<SignUpDto>(body));
 
             return Created("", ApiResponse<SignUpResponse>.SuccessResponse(
                 "The verficiation email has been sent",
+                StatusCodes.Status200OK,
+                _mapper.Map<SignUpResponse>(signupDto)));
+        }
+
+        [HttpPost("signup-manager")]
+        [Consumes("application/json")]
+        [Produces("application/json")]
+        [ProducesResponseType<SignUpResponse>(StatusCodes.Status201Created)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> RegisterManagerUser(SignUpVM body)
+        {
+            var signupDto = await _authUseCase.RegisterManagerAsync(_mapper.Map<SignUpDto>(body));
+
+            return Created("", ApiResponse<SignUpResponse>.SuccessResponse(
+                "The account has been created. Please wait until admin approval",
                 StatusCodes.Status200OK,
                 _mapper.Map<SignUpResponse>(signupDto)));
         }
@@ -74,7 +88,6 @@ namespace Golazo.Backend.Presentation.Controllers
                 _mapper.Map<UserInfoResponse>(resultDto)));
         }
 
-
         [HttpPatch("confirm-email")]
         [Consumes("application/json")]
         [Produces("application/json")]
@@ -100,7 +113,7 @@ namespace Golazo.Backend.Presentation.Controllers
                 _mapper.Map<UserInfoResponse>(resultDto)));
         }
 
-        [HttpPatch("resend_verification-code")]
+        [HttpPatch("resend-verification-code")]
         [Consumes("application/json")]
         [Produces("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]

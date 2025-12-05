@@ -47,5 +47,10 @@ namespace Golazo.Backend.Infrastructure.Repositories
             var roles = await _userManager.GetRolesAsync(user);
             return roles.ToList();
         }
+        public async Task<List<AppUser>> GetUserWithRole(string role)
+        {
+            var users = await _userManager.GetUsersInRoleAsync(role);
+            return users.ToList();
+        }
     }
 }

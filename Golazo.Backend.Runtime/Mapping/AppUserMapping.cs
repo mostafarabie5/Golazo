@@ -27,12 +27,15 @@ namespace Golazo.Backend.Runtime.Mapping
             #region Entities --> Dtos
             CreateMap<AppUser, SuccessfulLoginUserDto>();
             CreateMap<AppUser, SuccessfulLoginUserDto>();
+            CreateMap<AppUser, UserInfoDto>();
             #endregion
 
             #region Dtos --> Response
 
             CreateMap<SignUpDto, SignUpResponse>();
             CreateMap<SuccessfulLoginUserDto, UserInfoResponse>();
+            CreateMap<UserInfoDto, UserInfoResponse>();
+            CreateMap<PaginatedResultDto<UserInfoDto>, PaginatedResultResponse<UserInfoResponse>>();
 
             #endregion
         }

@@ -11,7 +11,8 @@ namespace Golazo.Backend.Domain.Entities
         public Gender Gender { get; set; }
         public string City { get; set; } = null!;
         public string? Address { get; set; }
-
+        public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+        public DateTimeOffset UpdatedOn { get; set; } = DateTimeOffset.UtcNow;
         public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
         public ICollection<Otp> Otps { get; set; } = new List<Otp>();
     }

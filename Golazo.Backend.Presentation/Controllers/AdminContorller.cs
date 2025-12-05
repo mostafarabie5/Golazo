@@ -1,0 +1,53 @@
+﻿using Asp.Versioning;
+using AutoMapper;
+using Golazo.Backend.Application.Dtos;
+using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Presentation.Responses;
+using Golazo.Backend.Presentation.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+
+namespace Golazo.Backend.Presentation.Controllers
+{
+    [ApiVersion(1)]
+    [ApiController]
+    [Route("api/v{v:apiVersion}/[controller]")]
+    public class AdminContorller : ControllerBase
+    {
+        private readonly ILogger<AdminContorller> _logger;
+        private readonly IMapper _mapper;
+        private readonly IAdminUseCase _adminUseCase;
+        public AdminContorller(ILogger<AdminContorller> logger, IMapper mapper, IAdminUseCase adminUseCase)
+        {
+            _logger = logger;
+            _mapper = mapper;
+            _adminUseCase = adminUseCase;
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("unconfirmed-accounts")]
+        [Produces("application/json")]
+        [ProducesResponseType<PaginatedResultResponse<UserInfoResponse>>(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetUnConfirmedAccounts([FromQuery] UnconfirmedAccountFilterVm filter)
+        {
+            var resultDto = await _adminUseCase.GetUnconfirmedAccount(_mapper.Map<UnconfirmedAccountFilterDto>(filter));
+            return Ok(ApiResponse<PaginatedResultResponse<UserInfoResponse>>.SuccessResponse(
+                "Successfully retrieving unconfirmed account",
+                StatusCodes.Status200OK,
+                _mapper.Map<PaginatedResultResponse<UserInfoResponse>>(resultDto)));
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPatch("confirm-account/{userId}")]
+        [Produces("application/json")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public async Task<IActionResult> ConfirmAccount([FromRoute] Guid userId)
+        {
+            await _adminUseCase.ConfirmAccount(userId);
+            return NoContent();
+        }
+
+    }
+}

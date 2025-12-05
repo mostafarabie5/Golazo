@@ -12,5 +12,6 @@ namespace Golazo.Backend.Domain.Interfaces
         Task<AppUser?> FindByNameAsync(string userName);
         Task<bool> CheckUserPassword(AppUser user, string password);
         Task<List<string>> GetUserRole(AppUser user);
+        Task<List<AppUser>> GetUserWithRole(string role);
     }
 }

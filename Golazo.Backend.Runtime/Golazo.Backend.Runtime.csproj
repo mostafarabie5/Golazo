@@ -25,10 +25,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Golazo.Backend.Application\Golazo.Backend.Application.csproj" />
-	  <ProjectReference Include="..\Golazo.Backend.Domain\Golazo.Backend.Domain.csproj" />
-	  <ProjectReference Include="..\Golazo.Backend.Infrastructure\Golazo.Backend.Infrastructure.csproj" />
-	  <ProjectReference Include="..\Golazo.Backend.Presentation\Golazo.Backend.Presentation.csproj" />
+		<ProjectReference Include="..\Golazo.Backend.Application\Golazo.Backend.Application.csproj" />
+		<ProjectReference Include="..\Golazo.Backend.Domain\Golazo.Backend.Domain.csproj" />
+		<ProjectReference Include="..\Golazo.Backend.Infrastructure\Golazo.Backend.Infrastructure.csproj" />
+		<ProjectReference Include="..\Golazo.Backend.Presentation\Golazo.Backend.Presentation.csproj" />
 	</ItemGroup>
 
 </Project>

@@ -25,6 +25,7 @@ builder.Configuration.AddEnvironmentVariables();
 
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
 builder.Services.Configure<PostgresSettings>(builder.Configuration.GetSection("Postgres"));
+builder.Services.Configure<FrontendSettings>(builder.Configuration.GetSection("Frontend"));
 
 #endregion
 

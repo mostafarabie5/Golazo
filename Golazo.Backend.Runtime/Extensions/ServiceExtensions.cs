@@ -10,7 +10,6 @@ using Golazo.Backend.Infrastructure.Repositories;
 using Golazo.Backend.Infrastructure.Seeds;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
 using System.Text;
@@ -22,6 +21,7 @@ namespace Golazo.Backend.Runtime.Extensions
         public static void RegisterUseCases(this IServiceCollection services)
         {
             services.AddScoped<IAuthUseCase, AuthUseCase>();
+            services.AddScoped<IAdminUseCase, AdminUseCase>();
         }
         public static void RegisterServices(this IServiceCollection services)
         {
@@ -152,6 +152,7 @@ namespace Golazo.Backend.Runtime.Extensions
         {
             services.AddScoped<DatabaseSeeder>();
             services.AddScoped<RoleSeeder>();
+            services.AddScoped<AdminSeeder>();
         }
     }
 }

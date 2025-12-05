@@ -1,6 +1,4 @@
-﻿
-using Golazo.Backend.Domain.Interfaces;
-using Golazo.Backend.Infrastructure;
+﻿using Golazo.Backend.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -93,6 +91,10 @@ namespace Golazo.Backend.Infrastructure.Repositories
         public void Update(T entity)
         {
             _context.Set<T>().Update(entity);
+        }
+        public async Task<int> GetCount(Expression<Func<T, bool>> predicate)
+        {
+            return await _context.Set<T>().Where(predicate).CountAsync();
         }
     }
 }

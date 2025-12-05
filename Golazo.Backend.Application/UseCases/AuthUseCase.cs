@@ -81,6 +81,21 @@ namespace Golazo.Backend.Application.UseCases
             await _emailService.SendVerificationEmail(signUpDto.Email, emailBody);
             return signUpDto;
         }
+        public async Task<SignUpDto> RegisterManagerAsync(SignUpDto signUpDto)
+        {
+            AppUser? user = await _userRepository.FindByEmailAsync(signUpDto.Email);
+
+            if (user != null)
+            {
+                throw new BadHttpRequestException("The email is already in the system");
+            }
+
+            user = _mapper.Map<AppUser>(signUpDto);
+            await _userRepository.CreateNewUser(user, signUpDto.Password);
+
+            await _userRepository.AddRolesAsync(user, UserRoles.Manager.ToString());
+            return signUpDto;
+        }
         public async Task<SuccessfulLoginUserDto> LoginUserAsync(LoginUserDto loginUserDto)
         {
             AppUser? user = null;
@@ -94,23 +109,32 @@ namespace Golazo.Backend.Application.UseCases
                 throw new BadHttpRequestException("Email or username or password are wrong");
             }
 
+            List<string> roles = await _userRepository.GetUserRole(user);
+
             if (!user.EmailConfirmed)
             {
-                var validOtps = await _otpRepository.GetAllAsync(
-                    predicate: o => o.UserId == user.Id && o.IsValid && o.Type == OtpType.EmailVerification,
-                    tracking: true,
-                    orderBy: p => p.ExpireAt,
-                    descending: true);
-
-                var otp = validOtps.FirstOrDefault();
-                if (otp == null || otp.ExpireAt <= DateTimeOffset.UtcNow)
+                if (roles.Contains(UserRoles.Fan.ToString()))
                 {
-                    var validityMinutes = int.Parse(_configuration["OtpSettings:EmailVerificationValidityMinutes"] ?? "10");
-                    var newOtpValue = await GenerateOtp(validityMinutes, user.Id);
-                    string emailBody = EmailTemplates.GetRegistrationEmail(newOtpValue, validityMinutes, DateTimeOffset.UtcNow.Year, "");
-                    await _emailService.SendVerificationEmail(user.Email!, emailBody);
+                    var validOtps = await _otpRepository.GetAllAsync(
+                        predicate: o => o.UserId == user.Id && o.IsValid && o.Type == OtpType.EmailVerification,
+                        tracking: true,
+                        orderBy: p => p.ExpireAt,
+                        descending: true);
+
+                    var otp = validOtps.FirstOrDefault();
+                    if (otp == null || otp.ExpireAt <= DateTimeOffset.UtcNow)
+                    {
+                        var validityMinutes = int.Parse(_configuration["OtpSettings:EmailVerificationValidityMinutes"] ?? "10");
+                        var newOtpValue = await GenerateOtp(validityMinutes, user.Id);
+                        string emailBody = EmailTemplates.GetRegistrationEmail(newOtpValue, validityMinutes, DateTimeOffset.UtcNow.Year, "");
+                        await _emailService.SendVerificationEmail(user.Email!, emailBody);
+                    }
+                    throw new BadHttpRequestException("The email is not verified.Please check Your email");
                 }
-                throw new BadHttpRequestException("The email is not verified.Please check Your email");
+                else if (roles.Contains(UserRoles.Manager.ToString()))
+                {
+                    throw new BadHttpRequestException("Please wait until Admin Approval");
+                }
             }
 
             bool isPasswordValid = await _userRepository.CheckUserPassword(user, loginUserDto.Password);
@@ -122,7 +146,6 @@ namespace Golazo.Backend.Application.UseCases
 
             var result = _mapper.Map<SuccessfulLoginUserDto>(user);
 
-            List<string> roles = await _userRepository.GetUserRole(user);
             result.Roles = roles.Select(role => Enum.Parse<UserRoles>(role)).ToList();
 
             string token = _jwtService.GenerateAuthToken(user);
@@ -152,9 +175,7 @@ namespace Golazo.Backend.Application.UseCases
                 await _unitOfWork.SaveChangesAsync();
             }
 
-            bool isValidOtp = BCrypt.Net.BCrypt.Verify(confirmEmailDto.Otp, otp.Code);
-
-            if (otp == null || !isValidOtp)
+            if (otp == null || !BCrypt.Net.BCrypt.Verify(confirmEmailDto.Otp, otp.Code))
             {
                 throw new BadHttpRequestException("Otp is invalid or expired");
             }

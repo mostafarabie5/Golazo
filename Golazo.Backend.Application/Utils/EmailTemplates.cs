@@ -2,54 +2,6 @@
 {
     public class EmailTemplates
     {
-        public static string GetQrEmail()
-        {
-            return @"
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset='UTF-8'>
-  <title>TCCD Attendance</title>
-</head>
-<body style='font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;'>
-  <table width='100%' cellspacing='0' cellpadding='0'
-         style='max-width: 600px; margin: auto; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);'>
-
-    <!-- Banner Section -->
-    <tr>
-      <td style='padding: 0; text-align: center;'>
-        <img src='https://5b69bc390d.imgdist.com/pub/bfra/8gm6ftwo/oos/p4i/kgi/Header.png'
-             alt='TCCD Header'
-             style='display: block; width: 100%; max-width: 600px; border-top-left-radius: 8px; border-top-right-radius: 8px;' />
-      </td>
-    </tr>
-
-    <!-- Content Section -->
-    <tr>
-      <td style='padding: 30px; text-align: center;'>
-        <h2 style='color: #2c3e50;'>Welcome to TCCD</h2>
-        <p style='font-size: 16px; color: #555;'>This is your personal QR code for recording attendance.</p>
-
-        <p style='margin: 25px 0;'>
-          <img src='cid:QrCodeImage' alt='QR Code' width='200' height='200'
-               style='border: 4px solid #2c3e50; border-radius: 8px;' />
-        </p>
-
-        <p style='font-size: 14px; color: #777;'>Please present this QR code at the attendance checkpoint when requested.</p>
-
-        <hr style='margin: 30px 0; border: none; border-top: 1px solid #eee;' />
-
-        <p style='font-size: 14px; color: #777;'>Thank you,<br/>TCCD HR Team</p>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>";
-
-
-
-        }
-
         public static string GetPasswordResetEmail(string otp)
         {
             return $@"
@@ -89,7 +41,97 @@
 </html>
 ";
         }
+        public static string GetAdminApprovalEmail(string firstName, string role, string loginPageLink, int currentYear)
+        {
+            return $@"<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+    <title>Golazo Account Approved</title>
+    <style>
+        body {{
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }}
+        .container {{
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }}
+        .header {{
+            background-color: #004d40; /* Dark Teal/Green - Primary Color */
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }}
+        .content {{
+            padding: 30px;
+            line-height: 1.6;
+            color: #333333;
+            text-align: center;
+        }}
+        .button {{
+            display: inline-block;
+            background-color: #00796b; /* Accent Color */
+            color: #ffffff !important;
+            padding: 12px 25px;
+            margin: 25px 0;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }}
+        .footer {{
+            background-color: #eeeeee;
+            color: #777777;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 1px solid #dddddd;
+        }}
+    </style>
+</head>
+<body>
+    <div class=""container"">
+        <div class=""header"">
+            &#9989; Account Successfully Approved!
+        </div>
 
+        <div class=""content"">
+            <h2>Congratulations, {firstName}!</h2>
+            
+            <p>We are pleased to inform you that your account on the <strong>Golazo</strong> platform has been reviewed and <strong>approved</strong>.</p>
+            
+            <p>Your authority level is set to: <strong>{role}</strong>.</p>
+
+            <p>You can now log in and begin using the platform:</p>
+
+            <a href=""{loginPageLink}"" class=""button"">
+                Log In to Golazo
+            </a>
+
+            <p style=""margin-top: 30px; font-size: 14px;"">
+                If you have any questions regarding your account or authority level, please contact the Site Administrator.
+            </p>
+        </div>
+
+        <div class=""footer"">
+            <p>&copy; {currentYear} Golazo Platform.</p>
+            <p>The official match reservation system for the Egyptian Federation Association (EFA).</p>
+        </div>
+    </div>
+</body>
+</html>";
+        }
         public static string GetApprovalEmail(string name)
         {
             return $@"
