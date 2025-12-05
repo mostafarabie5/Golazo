@@ -1,0 +1,76 @@
+﻿using Asp.Versioning;
+using AutoMapper;
+using Golazo.Backend.Application.Dtos;
+using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Presentation.Responses;
+using Golazo.Backend.Presentation.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+
+namespace Golazo.Backend.Presentation.Controllers
+{
+    [ApiController]
+    [ApiVersion(1)]
+    [Route("api/v{v:apiVersion}/[controller]")]
+    public class LinesmanController : ControllerBase
+    {
+        private readonly ILogger<LinesmanController> _logger;
+        private readonly ILinesmanUseCase _linesmanUseCase;
+        private readonly IMapper _mapper;
+
+        public LinesmanController(ILogger<LinesmanController> logger, ILinesmanUseCase linesmanUseCase, IMapper mapper)
+        {
+            _linesmanUseCase = linesmanUseCase;
+            _logger = logger;
+            _mapper = mapper;
+        }
+
+        [Authorize(Roles = "Admin,Manager")]
+        [HttpPost]
+        [Consumes("application/json")]
+        [Produces("application/json")]
+        [ProducesResponseType<LinesmanInfoResponse>(StatusCodes.Status201Created)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> CreateLinesman([FromBody] CreateLinesmanVm body)
+        {
+            var resultDto = await _linesmanUseCase.CreateLinesman(_mapper.Map<CreateLinesmanDto>(body));
+            return Created("",
+                ApiResponse<LinesmanInfoResponse>.SuccessResponse(
+                    "Linesman is created successfully",
+                    StatusCodes.Status201Created,
+                    _mapper.Map<LinesmanInfoResponse>(resultDto)));
+        }
+
+        [Authorize(Roles = "Admin,Manager")]
+        [HttpGet]
+        [Produces("application/json")]
+        [ProducesResponseType<PaginatedResultResponse<LinesmanInfoResponse>>(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> GetLinesmen([FromQuery] GetLinesmanFilterVm body)
+        {
+            var resultDto = await _linesmanUseCase.GetLinesman(_mapper.Map<GetLinesmanFilterDto>(body));
+            return Ok(
+                ApiResponse<PaginatedResultResponse<LinesmanInfoResponse>>.SuccessResponse(
+                    "Successfully retrieving linesmen",
+                    StatusCodes.Status200OK,
+                    _mapper.Map<PaginatedResultResponse<LinesmanInfoResponse>>(resultDto)));
+        }
+
+        [Authorize(Roles = "Admin,Manager")]
+        [HttpGet("{linesmanId}")]
+        [Produces("application/json")]
+        [ProducesResponseType<LinesmanInfoResponse>(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> GetLinesman([FromRoute] Guid linesmanId)
+        {
+            var resultDto = await _linesmanUseCase.GetLinesman(linesmanId);
+            return Ok(
+                ApiResponse<LinesmanInfoResponse>.SuccessResponse(
+                    "Successfully retrieving linesman info",
+                    StatusCodes.Status200OK,
+                    _mapper.Map<LinesmanInfoResponse>(resultDto)));
+        }
+    }
+}

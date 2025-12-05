@@ -30,6 +30,17 @@ namespace Golazo.Backend.Application.Utils
                 _ => r => r.Name
             };
         }
+        public static Expression<Func<Linesman, object>> OrderLinesman(LinesmanOrderBy? orderBy)
+        {
+            return orderBy switch
+            {
+                LinesmanOrderBy.Name => r => r.Name,
+                LinesmanOrderBy.International => r => r.IsInternational,
+                LinesmanOrderBy.CreatedAt => r => r.CreatedAt,
+                _ => r => r.Name
+            };
+        }
+
     }
 }
 
