@@ -8,6 +8,12 @@ namespace Golazo.Backend.Infrastructure.Configurations
     {
         public void Configure(EntityTypeBuilder<AppUser> builder)
         {
+            //////////////////////////////////////////////
+            ////////////     Properties    //////////////
+            //////////////////////////////////////////// 
+
+            #region Properties
+
             builder.Property(p => p.FirstName)
                 .IsRequired()
                 .HasMaxLength(100);
@@ -26,6 +32,8 @@ namespace Golazo.Backend.Infrastructure.Configurations
 
             builder.Property(p => p.Address)
                 .HasMaxLength(500);
+
+            #endregion
         }
     }
 }

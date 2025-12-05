@@ -143,6 +143,7 @@ using (var scope = app.Services.CreateScope())
     await seeder.ExecuteAsync();
 }
 #endregion
+
 #region Request Pipeline 
 
 app.UseSerilogRequestLogging();

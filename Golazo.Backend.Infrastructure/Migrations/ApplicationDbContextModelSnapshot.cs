@@ -140,6 +140,231 @@ namespace Golazo.Backend.Infrastructure.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Linesman", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsInternational")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTimeOffset>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Linesmen");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Match", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AwayTeamId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("HomeTeamId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("Linesman1Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("Linesman2Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("LinesmanId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RefereeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("ScheduledDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("StadiumId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AwayTeamId");
+
+                    b.HasIndex("HomeTeamId");
+
+                    b.HasIndex("Linesman1Id");
+
+                    b.HasIndex("Linesman2Id");
+
+                    b.HasIndex("LinesmanId");
+
+                    b.HasIndex("RefereeId");
+
+                    b.HasIndex("ScheduledDateTime");
+
+                    b.HasIndex("StadiumId");
+
+                    b.ToTable("Matches", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Match_DifferentLinesmen", "\"Linesman1Id\" <> \"Linesman2Id\"");
+
+                            t.HasCheckConstraint("CK_Match_DifferentTeams", "\"HomeTeamId\" <> \"AwayTeamId\"");
+                        });
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Referee", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsInternational")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTimeOffset>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Referees");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Reservation", b =>
+                {
+                    b.Property<Guid>("MatchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SeatId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("MatchId", "SeatId");
+
+                    b.HasIndex("MatchId");
+
+                    b.HasIndex("SeatId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Reservations");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Seat", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("StadiumId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StadiumId", "Code")
+                        .IsUnique();
+
+                    b.ToTable("Seats");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Stadium", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Capacity")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<DateTimeOffset>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Stadiums", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Stadium_Capacity_Range", "\"Capacity\" > 0 AND \"Capacity\" < 180000");
+                        });
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Team", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Logo")
+                        .HasMaxLength(600)
+                        .HasColumnType("character varying(600)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<Guid>("StadiumId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StadiumId");
+
+                    b.ToTable("Teams");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.Property<int>("Id")
@@ -243,6 +468,110 @@ namespace Golazo.Backend.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Match", b =>
+                {
+                    b.HasOne("Golazo.Backend.Domain.Entities.Team", "AwayTeam")
+                        .WithMany("AwayMatches")
+                        .HasForeignKey("AwayTeamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Golazo.Backend.Domain.Entities.Team", "HomeTeam")
+                        .WithMany("HomeMatches")
+                        .HasForeignKey("HomeTeamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Golazo.Backend.Domain.Entities.Linesman", "Linesman1")
+                        .WithMany()
+                        .HasForeignKey("Linesman1Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Golazo.Backend.Domain.Entities.Linesman", "Linesman2")
+                        .WithMany()
+                        .HasForeignKey("Linesman2Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Golazo.Backend.Domain.Entities.Linesman", null)
+                        .WithMany("Matches")
+                        .HasForeignKey("LinesmanId");
+
+                    b.HasOne("Golazo.Backend.Domain.Entities.Referee", "Referee")
+                        .WithMany("Matches")
+                        .HasForeignKey("RefereeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Golazo.Backend.Domain.Entities.Stadium", "Stadium")
+                        .WithMany("Matches")
+                        .HasForeignKey("StadiumId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AwayTeam");
+
+                    b.Navigation("HomeTeam");
+
+                    b.Navigation("Linesman1");
+
+                    b.Navigation("Linesman2");
+
+                    b.Navigation("Referee");
+
+                    b.Navigation("Stadium");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Reservation", b =>
+                {
+                    b.HasOne("Golazo.Backend.Domain.Entities.Match", "Match")
+                        .WithMany("Reservations")
+                        .HasForeignKey("MatchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Golazo.Backend.Domain.Entities.Seat", "Seat")
+                        .WithMany("Reservations")
+                        .HasForeignKey("SeatId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Golazo.Backend.Domain.Entities.AppUser", "User")
+                        .WithMany("Reservations")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Match");
+
+                    b.Navigation("Seat");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Seat", b =>
+                {
+                    b.HasOne("Golazo.Backend.Domain.Entities.Stadium", "Stadium")
+                        .WithMany("Seats")
+                        .HasForeignKey("StadiumId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Stadium");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Team", b =>
+                {
+                    b.HasOne("Golazo.Backend.Domain.Entities.Stadium", "Stadium")
+                        .WithMany("Teams")
+                        .HasForeignKey("StadiumId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Stadium");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("Golazo.Backend.Domain.Entities.AppRole", null)
@@ -292,6 +621,47 @@ namespace Golazo.Backend.Infrastructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.AppUser", b =>
+                {
+                    b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Linesman", b =>
+                {
+                    b.Navigation("Matches");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Match", b =>
+                {
+                    b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Referee", b =>
+                {
+                    b.Navigation("Matches");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Seat", b =>
+                {
+                    b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Stadium", b =>
+                {
+                    b.Navigation("Matches");
+
+                    b.Navigation("Seats");
+
+                    b.Navigation("Teams");
+                });
+
+            modelBuilder.Entity("Golazo.Backend.Domain.Entities.Team", b =>
+                {
+                    b.Navigation("AwayMatches");
+
+                    b.Navigation("HomeMatches");
                 });
 #pragma warning restore 612, 618
         }

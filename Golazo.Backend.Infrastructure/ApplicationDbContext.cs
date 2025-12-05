@@ -14,5 +14,13 @@ namespace Golazo.Backend.Infrastructure
             base.OnModelCreating(builder);
             builder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
         }
+
+        public DbSet<Referee> Referees { get; set; }
+        public DbSet<Linesman> Linesmen { get; set; }
+        public DbSet<Seat> Seats { get; set; }
+        public DbSet<Team> Teams { get; set; }
+        public DbSet<Stadium> Stadiums { get; set; }
+        public DbSet<Match> Matches { get; set; }
+        public DbSet<Reservation> Reservations { get; set; }
     }
 }
