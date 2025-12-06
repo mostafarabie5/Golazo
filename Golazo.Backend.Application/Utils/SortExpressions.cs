@@ -49,6 +49,16 @@ namespace Golazo.Backend.Application.Utils
                 _ => r => r.Name
             };
         }
+        public static Expression<Func<Team, object>> OrderTeam(TeamOrderBy? orderBy)
+        {
+            return orderBy switch
+            {
+                TeamOrderBy.Name => t => t.Name,
+                TeamOrderBy.Stadium => t => t.Stadium.Name,
+                TeamOrderBy.CreatedAt => t => t.CreatedAt,
+                _ => t => t.Name
+            };
+        }
     }
 }
 

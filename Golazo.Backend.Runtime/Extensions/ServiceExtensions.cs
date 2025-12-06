@@ -27,6 +27,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<ILinesmanUseCase, LinesmanUseCase>();
             services.AddScoped<IStadiumUseCase, StadiumUseCase>();
             services.AddScoped<IUserUseCase, UserUseCase>();
+            services.AddScoped<ITeamUseCase, TeamUseCase>();
         }
         public static void RegisterServices(this IServiceCollection services)
         {
@@ -44,6 +45,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<ILinesmanRepository, LinesmanRepository>();
             services.AddScoped<IStadiumRepository, StadiumRepository>();
             services.AddScoped<ISeatRepository, SeatRepository>();
+            services.AddScoped<ITeamRepository, TeamRepository>();
         }
         public static void RegisterAuthentication(this IServiceCollection services, JwtSettings jwtSettings)
         {

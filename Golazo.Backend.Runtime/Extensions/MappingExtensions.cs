@@ -15,6 +15,7 @@ namespace Golazo.Backend.Runtime.Extensions
                 cfg.AddProfile<StadiumMapping>();
                 cfg.AddProfile<SeatMapping>();
                 cfg.AddProfile<UserMapping>();
+                cfg.AddProfile<TeamMapping>();
             });
         }
     }
