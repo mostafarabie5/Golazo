@@ -10,6 +10,7 @@ namespace Golazo.Backend.Runtime.Mapping
         {
             #region VM --> Dtos
             CreateMap<UnconfirmedAccountFilterVm, UnconfirmedAccountFilterDto>();
+            CreateMap<UserFilterVm, UserFilterDto>();
 
             #endregion
 

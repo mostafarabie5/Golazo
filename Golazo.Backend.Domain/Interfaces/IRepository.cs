@@ -21,5 +21,6 @@ namespace Golazo.Backend.Domain.Interfaces
         public Task AddRangeAsync(List<T> entities);
         public void Update(T entity);
         Task<int> GetCount(Expression<Func<T, bool>> predicate);
+        Task DeleteAsync(Expression<Func<T, bool>> predicate);
     }
 }

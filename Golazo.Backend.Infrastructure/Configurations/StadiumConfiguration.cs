@@ -18,7 +18,10 @@ namespace Golazo.Backend.Infrastructure.Configurations
                 .IsRequired()
                 .HasMaxLength(300);
 
-            builder.Property(p => p.Capacity)
+            builder.Property(p => p.NumberOfRows)
+                .IsRequired();
+
+            builder.Property(p => p.SeatsPerRow)
                 .IsRequired();
 
             #endregion

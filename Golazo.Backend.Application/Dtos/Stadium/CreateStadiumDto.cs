@@ -3,6 +3,7 @@
     public class CreateStadiumDto
     {
         public string Name { get; set; } = null!;
-        public int Capacity { get; set; }
+        public int NumberOfRows { get; set; }
+        public int SeatsPerRow { get; set; }
     }
 }

@@ -30,25 +30,22 @@ namespace Golazo.Backend.Application.UseCases
             _taskQueue = taskQueue;
         }
 
-        private List<Seat> GenerateSeats(int capacity, Guid stadiumId)
+        private List<Seat> GenerateSeats(int numberOfRows, int seatsPerRow, Guid stadiumId)
         {
             List<Seat> seats = new List<Seat>();
-            for (int k = 0; seats.Count < capacity; k++)
+            for (int i = 0; i < numberOfRows; i++)
             {
-                string prefix = new string('A', k);
-
-                for (int i = 0; i < 26 && seats.Count < capacity; i++)
+                for (int j = 0; j < seatsPerRow; j++)
                 {
-                    for (int j = 1; j < 5000 && seats.Count < capacity; j++)
+                    seats.Add(new Seat
                     {
-                        seats.Add(new Seat
-                        {
-                            Code = prefix + (char)('A' + i) + '-' + j.ToString(),
-                            StadiumId = stadiumId,
-                        });
-                    }
+                        StadiumId = stadiumId,
+                        RowNumber = i,
+                        SeatNumber = j
+                    });
                 }
             }
+
             return seats;
         }
         public async Task<StadiumInfoDto> CreateStadiumAsync(CreateStadiumDto createStadiumDto)
@@ -66,7 +63,7 @@ namespace Golazo.Backend.Application.UseCases
                 var seatRepository = scope.ServiceProvider.GetRequiredService<ISeatRepository>();
                 var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
 
-                List<Seat> seats = GenerateSeats(stadium.Capacity, stadiumId);
+                List<Seat> seats = GenerateSeats(stadium.NumberOfRows, stadium.SeatsPerRow, stadiumId);
 
                 await seatRepository.AddRangeAsync(seats);
 

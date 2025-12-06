@@ -96,5 +96,9 @@ namespace Golazo.Backend.Infrastructure.Repositories
         {
             return await _context.Set<T>().Where(predicate).CountAsync();
         }
+        public async Task DeleteAsync(Expression<Func<T, bool>> predicate)
+        {
+            await _context.Set<T>().Where(predicate).ExecuteDeleteAsync();
+        }
     }
 }

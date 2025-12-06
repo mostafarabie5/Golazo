@@ -30,6 +30,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [HttpGet("unconfirmed-accounts")]
         [Produces("application/json")]
         [ProducesResponseType<PaginatedResultResponse<UserInfoResponse>>(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
         public async Task<IActionResult> GetUnConfirmedAccounts([FromQuery] UnconfirmedAccountFilterVm filter)
         {
             var resultDto = await _adminUseCase.GetUnconfirmedAccount(_mapper.Map<UnconfirmedAccountFilterDto>(filter));
@@ -43,11 +44,33 @@ namespace Golazo.Backend.Presentation.Controllers
         [HttpPatch("confirm-account/{userId}")]
         [Produces("application/json")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [MapToApiVersion(1)]
         public async Task<IActionResult> ConfirmAccount([FromRoute] Guid userId)
         {
             await _adminUseCase.ConfirmAccount(userId);
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("users/{userId}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public async Task<IActionResult> DeleteUser([FromRoute] Guid userId)
+        {
+            await _adminUseCase.DeleteUser(userId);
+            return NoContent();
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("users")]
+        [ProducesResponseType<PaginatedResultResponse<UserInfoResponse>>(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> GetUsers([FromQuery] UserFilterVm filter)
+        {
+            var resultDto = await _adminUseCase.GetUsers(_mapper.Map<UserFilterDto>(filter));
+            return Ok(ApiResponse<PaginatedResultResponse<UserInfoResponse>>.SuccessResponse(
+               "Successfully retrieving users",
+               StatusCodes.Status200OK,
+               _mapper.Map<PaginatedResultResponse<UserInfoResponse>>(resultDto)));
+        }
     }
 }

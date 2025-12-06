@@ -14,10 +14,14 @@ namespace Golazo.Backend.Infrastructure.Configurations
 
             #region Properties
 
-            builder.Property(p => p.Code)
-                .IsRequired()
-                .HasMaxLength(10);
+            builder.Property(p => p.SeatNumber)
+                .IsRequired();
+            builder.Property(p => p.RowNumber)
+                .IsRequired();
 
+            #endregion 
+
+            #region Relationships
             builder.HasOne(p => p.Stadium)
                 .WithMany(p => p.Seats)
                 .HasForeignKey(p => p.StadiumId);
@@ -30,7 +34,7 @@ namespace Golazo.Backend.Infrastructure.Configurations
 
             #region Indexes
 
-            builder.HasIndex(p => new { p.StadiumId, p.Code })
+            builder.HasIndex(p => new { p.StadiumId, p.RowNumber, p.SeatNumber })
                 .IsUnique();
 
             #endregion
