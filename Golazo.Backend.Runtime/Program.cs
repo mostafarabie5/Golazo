@@ -149,14 +149,14 @@ using (var scope = app.Services.CreateScope())
 
 app.UseSerilogRequestLogging();
 
-if (app.Environment.IsDevelopment())
+//if (app.Environment.IsDevelopment())
+//{
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v-all/swagger.json", "Golazo");
-    });
-}
+    c.SwaggerEndpoint("/swagger/v-all/swagger.json", "Golazo");
+});
+//}
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();

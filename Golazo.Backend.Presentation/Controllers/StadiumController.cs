@@ -28,7 +28,7 @@ namespace Golazo.Backend.Presentation.Controllers
             _logger = logger;
         }
 
-        [Authorize(Roles = "Admin,Manager")]
+        [Authorize(Roles = "Manager")]
         [HttpPost]
         [Consumes("application/json")]
         [Produces("application/json")]
