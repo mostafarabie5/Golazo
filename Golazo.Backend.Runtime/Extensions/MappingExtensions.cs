@@ -16,6 +16,7 @@ namespace Golazo.Backend.Runtime.Extensions
                 cfg.AddProfile<SeatMapping>();
                 cfg.AddProfile<UserMapping>();
                 cfg.AddProfile<TeamMapping>();
+                cfg.AddProfile<MatchMapping>();
             });
         }
     }

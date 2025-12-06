@@ -59,6 +59,20 @@ namespace Golazo.Backend.Application.Utils
                 _ => t => t.Name
             };
         }
+        public static Expression<Func<Match, object>> OrderMatch(MatchOrderBy? orderBy)
+        {
+            return orderBy switch
+            {
+                MatchOrderBy.HomeTeam => m => m.HomeTeam,
+                MatchOrderBy.AwayTeam => m => m.AwayTeam,
+                MatchOrderBy.Stadium => m => m.Stadium,
+                MatchOrderBy.Referee => m => m.Referee,
+                MatchOrderBy.Linesman1 => m => m.Linesman1,
+                MatchOrderBy.Linesman2 => m => m.Linesman2,
+                MatchOrderBy.Date => m => m.ScheduledDateTime,
+                _ => m => m.ScheduledDateTime
+            };
+        }
     }
 }
 
