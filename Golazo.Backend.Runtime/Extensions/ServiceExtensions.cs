@@ -26,6 +26,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<IRefereeUseCase, RefereeUseCase>();
             services.AddScoped<ILinesmanUseCase, LinesmanUseCase>();
             services.AddScoped<IStadiumUseCase, StadiumUseCase>();
+            services.AddScoped<IUserUseCase, UserUseCase>();
         }
         public static void RegisterServices(this IServiceCollection services)
         {
