@@ -6,6 +6,7 @@ using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Interfaces;
 using Golazo.Backend.Domain.Settings;
 using Golazo.Backend.Infrastructure;
+using Golazo.Backend.Infrastructure.Background;
 using Golazo.Backend.Infrastructure.Repositories;
 using Golazo.Backend.Infrastructure.Seeds;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -24,11 +25,14 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<IAdminUseCase, AdminUseCase>();
             services.AddScoped<IRefereeUseCase, RefereeUseCase>();
             services.AddScoped<ILinesmanUseCase, LinesmanUseCase>();
+            services.AddScoped<IStadiumUseCase, StadiumUseCase>();
         }
         public static void RegisterServices(this IServiceCollection services)
         {
+            services.AddSingleton<IBackgroundTaskQueue, BackgroundTaskQueue>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IJwtService, JwtService>();
+            services.AddHostedService<WorkerService>();
         }
         public static void RegisterRepositories(this IServiceCollection services)
         {
@@ -37,6 +41,8 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<IOtpRepository, OtpRepository>();
             services.AddScoped<IRefereeRepository, RefereeRepository>();
             services.AddScoped<ILinesmanRepository, LinesmanRepository>();
+            services.AddScoped<IStadiumRepository, StadiumRepository>();
+            services.AddScoped<ISeatRepository, SeatRepository>();
         }
         public static void RegisterAuthentication(this IServiceCollection services, JwtSettings jwtSettings)
         {
