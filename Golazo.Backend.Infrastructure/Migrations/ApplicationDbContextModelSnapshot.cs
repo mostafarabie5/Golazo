@@ -328,9 +328,6 @@ namespace Golazo.Backend.Infrastructure.Migrations
                     b.Property<Guid>("SeatId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("TicketId")
-                        .HasColumnType("uuid");
-
                     b.Property<DateTimeOffset>("UpdatedOn")
                         .HasColumnType("timestamp with time zone");
 

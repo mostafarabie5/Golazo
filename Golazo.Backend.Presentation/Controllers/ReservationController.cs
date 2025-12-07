@@ -39,5 +39,16 @@ namespace Golazo.Backend.Presentation.Controllers
             var resultDto = await _reservationUseCase.CreateNewReservaion(createReservationDto);
             return Created("", ApiResponse<ReservationInfoResponse>.SuccessResponse("", StatusCodes.Status201Created, _mapper.Map<ReservationInfoResponse>(resultDto)));
         }
+
+        [Authorize(Roles = "Fan")]
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> CancelReservation([FromRoute] Guid id)
+        {
+            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            await _reservationUseCase.CancelReservation(userId, id);
+            return NoContent();
+        }
     }
 }

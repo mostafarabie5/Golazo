@@ -45,6 +45,13 @@ namespace Golazo.Backend.Application.UseCases
 
         public async Task<ReservationInfoDto> CreateNewReservaion(CreateReservationDto createReservationDto)
         {
+            bool haveTicket = await _reservationRepository.ExistAsync(
+                predicate: r => r.UserId == createReservationDto.UserId && r.MatchId == createReservationDto.MatchId);
+            if (haveTicket)
+            {
+                throw new BadHttpRequestException("You already have a ticket for that match");
+            }
+
             var user = await _userRepository.FindByIdAsync(createReservationDto.UserId) ?? throw new NotFoundException("User");
 
             Expression<Func<Match, object>>[]? matchIncludes =
@@ -71,12 +78,12 @@ namespace Golazo.Backend.Application.UseCases
                 includes: seatIncludes) ?? throw new NotFoundException("Seat");
 
             if (match.ScheduledDateTime < DateTimeOffset.UtcNow)
-                throw new BadHttpRequestException("The Reservation is closed");
+                throw new BadHttpRequestException("Reservation for this match is no longer available.");
 
             bool isSeatReserved = await _reservationRepository.ExistAsync(predicate: r => r.MatchId == match.Id && r.SeatId == seat.Id);
             if (isSeatReserved)
             {
-                throw new BadHttpRequestException("The seat is already reserved");
+                throw new BadHttpRequestException("This seat has already been reserved by another user.");
             }
 
             Reservation reservation = _mapper.Map<Reservation>(createReservationDto);
@@ -86,10 +93,27 @@ namespace Golazo.Backend.Application.UseCases
             reservation.Match = match;
             reservation.Seat = seat;
             reservation.User = user;
-            var resultDto = _mapper.Map<ReservationInfoDto>(reservation);
+
             await _wsHandler.BroadcastSeatsAsync(reservation.MatchId, _serviceProvider);
 
-            return resultDto;
+            return _mapper.Map<ReservationInfoDto>(reservation);
+        }
+        public async Task CancelReservation(Guid userId, Guid id)
+        {
+            Expression<Func<Reservation, bool>> predicate = r => r.Id == id;
+
+            var reservation = await _reservationRepository.FindOneAsync(
+                predicate: predicate,
+                includes: r => r.Match) ?? throw new BadHttpRequestException("You do not have a reservation for this match.");
+
+            if (reservation.UserId != userId)
+                throw new UnauthorizedAccessException();
+
+            if (DateTimeOffset.UtcNow.AddDays(3) > reservation.Match.ScheduledDateTime)
+                throw new BadHttpRequestException("Reservations cannot be canceled within 3 days of the match.");
+
+            await _reservationRepository.DeleteAsync(predicate);
+            await _wsHandler.BroadcastSeatsAsync(reservation.MatchId, _serviceProvider);
         }
     }
 }
