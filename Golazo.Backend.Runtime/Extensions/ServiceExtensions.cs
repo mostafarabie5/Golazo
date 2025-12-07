@@ -29,6 +29,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<IUserUseCase, UserUseCase>();
             services.AddScoped<ITeamUseCase, TeamUseCase>();
             services.AddScoped<IMatchUseCase, MatchUseCase>();
+            services.AddScoped<ISeatUseCase, SeatUseCase>();
         }
         public static void RegisterServices(this IServiceCollection services)
         {
@@ -36,6 +37,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IJwtService, JwtService>();
             services.AddHostedService<WorkerService>();
+            services.AddSingleton<IGetMatchSeatsWebSocketHandler, GetMatchSeatsWebSocketHandler>();
         }
         public static void RegisterRepositories(this IServiceCollection services)
         {
@@ -48,6 +50,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<ISeatRepository, SeatRepository>();
             services.AddScoped<ITeamRepository, TeamRepository>();
             services.AddScoped<IMatchRepository, MatchRepository>();
+            services.AddScoped<IReservationRepository, ReservationRepository>();
         }
         public static void RegisterAuthentication(this IServiceCollection services, JwtSettings jwtSettings)
         {

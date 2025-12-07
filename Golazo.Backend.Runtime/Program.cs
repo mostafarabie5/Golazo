@@ -1,4 +1,6 @@
-using DotNetEnv;
+﻿using DotNetEnv;
+using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.UseCases;
 using Golazo.Backend.Application.Utils;
 using Golazo.Backend.Domain.Settings;
 using Golazo.Backend.Infrastructure;
@@ -116,7 +118,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowFrontend",
         policy =>
         {
-            policy.WithOrigins("")
+            policy.WithOrigins("http://localhost:5173")
                   .AllowAnyMethod()
                   .AllowAnyHeader()
                   .AllowCredentials();
@@ -126,6 +128,20 @@ builder.Services.AddCors(options =>
 #endregion
 
 var app = builder.Build();
+
+app.UseWebSockets();
+
+#region Seat Socket
+app.MapWhen(
+    ctx => ctx.Request.Path.StartsWithSegments("/api/seats/live"),
+    wsApp => {
+        wsApp.UseWebSockets();
+        wsApp.Run(async ctx => {
+            var handler = ctx.RequestServices.GetRequiredService<IGetMatchSeatsWebSocketHandler>();
+            await handler.HandleAsync(ctx);
+        });
+    });
+#endregion
 
 #region Apply Migration Automatically
 

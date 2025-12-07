@@ -18,6 +18,7 @@ namespace Golazo.Backend.Runtime.Mapping
 
             #region Entities --> Dtos
             CreateMap<Seat, SeatInfoDto>();
+            CreateMap<Seat, SeatStatusDto>();
             #endregion
 
             #region Dtos --> Responses
