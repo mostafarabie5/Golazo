@@ -10,6 +10,8 @@ namespace Golazo.Backend.Application.UseCases
 {
     public class ReservationUseCase : IReservationUseCase
     {
+        private readonly IServiceProvider _serviceProvider;
+        private readonly IGetMatchSeatsWebSocketHandler _wsHandler;
         private readonly IMatchRepository _matchRepository;
         private readonly IUserRepository _userRepository;
         private readonly IReservationRepository _reservationRepository;
@@ -19,6 +21,8 @@ namespace Golazo.Backend.Application.UseCases
         private readonly ILogger<ReservationUseCase> _logger;
 
         public ReservationUseCase(
+            IServiceProvider serviceProvider,
+            IGetMatchSeatsWebSocketHandler wsHandler,
             IMatchRepository matchRepository,
             IUserRepository userRepository,
             IReservationRepository reservationRepository,
@@ -27,6 +31,8 @@ namespace Golazo.Backend.Application.UseCases
             IMapper mapper,
             ILogger<ReservationUseCase> logger)
         {
+            _serviceProvider = serviceProvider;
+            _wsHandler = wsHandler;
             _matchRepository = matchRepository;
             _userRepository = userRepository;
             _reservationRepository = reservationRepository;
@@ -58,6 +64,8 @@ namespace Golazo.Backend.Application.UseCases
             reservation.Match = match;
             reservation.Seat = seat;
             reservation.User = user;
+
+            await _wsHandler.BroadcastSeatsAsync(reservation.MatchId, _serviceProvider);
 
             return _mapper.Map<ReservationInfoDto>(reservation);
         }
