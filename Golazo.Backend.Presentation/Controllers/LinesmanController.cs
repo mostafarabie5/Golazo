@@ -27,7 +27,7 @@ namespace Golazo.Backend.Presentation.Controllers
             _mapper = mapper;
         }
 
-        [Authorize(Roles = "Admin,Manager")]
+        [Authorize(Roles = "Manager")]
         [HttpPost]
         [Consumes("application/json")]
         [Produces("application/json")]
@@ -43,7 +43,6 @@ namespace Golazo.Backend.Presentation.Controllers
                     _mapper.Map<LinesmanInfoResponse>(resultDto)));
         }
 
-        [Authorize(Roles = "Admin,Manager")]
         [HttpGet]
         [Produces("application/json")]
         [ProducesResponseType<PaginatedResultResponse<LinesmanInfoResponse>>(StatusCodes.Status200OK)]
@@ -58,7 +57,6 @@ namespace Golazo.Backend.Presentation.Controllers
                     _mapper.Map<PaginatedResultResponse<LinesmanInfoResponse>>(resultDto)));
         }
 
-        [Authorize(Roles = "Admin,Manager")]
         [HttpGet("{linesmanId}")]
         [Produces("application/json")]
         [ProducesResponseType<LinesmanInfoResponse>(StatusCodes.Status200OK)]

@@ -28,7 +28,7 @@ namespace Golazo.Backend.Presentation.Controllers
             _mapper = mapper;
         }
 
-        [Authorize(Roles = "Admin,Manager")]
+        [Authorize(Roles = "Manager")]
         [HttpPost]
         [Consumes("application/json")]
         [Produces("application/json")]
@@ -44,7 +44,6 @@ namespace Golazo.Backend.Presentation.Controllers
                     _mapper.Map<RefereeInfoResponse>(resultDto)));
         }
 
-        [Authorize(Roles = "Admin,Manager")]
         [HttpGet]
         [Produces("application/json")]
         [ProducesResponseType<PaginatedResultResponse<RefereeInfoResponse>>(StatusCodes.Status200OK)]
@@ -59,7 +58,6 @@ namespace Golazo.Backend.Presentation.Controllers
                     _mapper.Map<PaginatedResultResponse<RefereeInfoResponse>>(resultDto)));
         }
 
-        [Authorize(Roles = "Admin,Manager")]
         [HttpGet("{refereeId}")]
         [Produces("application/json")]
         [ProducesResponseType<RefereeInfoResponse>(StatusCodes.Status200OK)]

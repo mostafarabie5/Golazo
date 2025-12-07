@@ -4,7 +4,7 @@
     {
         public Guid Id { get; set; }
         public string Name { get; set; } = null!;
-        public int Capacity { get; set; }
-        public List<SeatInfoDto>? Seats { get; set; }
+        public int NumberOfRows { get; set; }
+        public int SeatsPerRow { get; set; }
     }
 }
