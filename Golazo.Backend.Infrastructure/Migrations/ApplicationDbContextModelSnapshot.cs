@@ -305,26 +305,39 @@ namespace Golazo.Backend.Infrastructure.Migrations
 
             modelBuilder.Entity("Golazo.Backend.Domain.Entities.Reservation", b =>
                 {
-                    b.Property<Guid>("MatchId")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("SeatId")
-                        .HasColumnType("uuid");
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("CreditCardNumber")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
+                    b.Property<Guid>("MatchId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("PinNumber")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
+                    b.Property<Guid>("SeatId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TicketId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("UpdatedOn")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 
-                    b.HasKey("MatchId", "SeatId");
+                    b.HasKey("Id");
 
                     b.HasIndex("MatchId");
 

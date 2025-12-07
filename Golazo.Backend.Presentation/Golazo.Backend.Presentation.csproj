@@ -21,4 +21,8 @@
 		<ProjectReference Include="..\Golazo.Backend.Application\Golazo.Backend.Application.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="ViewModels\Reservation\" />
+	</ItemGroup>
+
 </Project>

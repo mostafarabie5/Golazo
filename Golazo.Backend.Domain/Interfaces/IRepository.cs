@@ -4,7 +4,7 @@ namespace Golazo.Backend.Domain.Interfaces
 {
     public interface IRepository<T> where T : class
     {
-        public Task<T?> FindOneAsync(Expression<Func<T, bool>> predicate, bool tracking = false);
+        public Task<T?> FindOneAsync(Expression<Func<T, bool>> predicate, bool tracking = false, params Expression<Func<T, object>>[]? includes);
         public Task<List<T>> GetAllAsync(
             Expression<Func<T, bool>>? predicate = null,
             bool tracking = false,

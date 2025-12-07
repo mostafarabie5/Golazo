@@ -12,9 +12,18 @@ namespace Golazo.Backend.Infrastructure.Repositories
         {
             _context = context;
         }
-        public async Task<T?> FindOneAsync(Expression<Func<T, bool>> predicate, bool tracking = false)
+        public async Task<T?> FindOneAsync(Expression<Func<T, bool>> predicate, bool tracking = false, params Expression<Func<T, object>>[]? includes)
         {
             IQueryable<T> query = _context.Set<T>().Where(predicate);
+
+            if (includes != null)
+            {
+                foreach (var include in includes)
+                {
+                    query = query.Include(include);
+                }
+            }
+
             if (!tracking)
                 query = query.AsNoTracking();
             return await query.FirstOrDefaultAsync();

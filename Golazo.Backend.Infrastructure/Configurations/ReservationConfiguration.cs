@@ -8,8 +8,6 @@ namespace Golazo.Backend.Infrastructure.Configurations
     {
         public void Configure(EntityTypeBuilder<Reservation> builder)
         {
-            builder.HasKey(p => new { p.MatchId, p.SeatId });
-
             #region Properties
 
             builder.Property(p => p.MatchId).IsRequired();

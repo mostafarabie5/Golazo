@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Domain.Entities;
+using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 
 namespace Golazo.Backend.Runtime.Mapping
@@ -13,6 +14,7 @@ namespace Golazo.Backend.Runtime.Mapping
             CreateMap<CreateReservationDto, Reservation>();
 
             CreateMap<Reservation, ReservationInfoDto>();
+            CreateMap<ReservationInfoDto, ReservationInfoResponse>();
         }
     }
 }

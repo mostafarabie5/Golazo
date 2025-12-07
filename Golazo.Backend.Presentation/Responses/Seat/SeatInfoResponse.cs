@@ -3,7 +3,8 @@
     public class SeatInfoResponse
     {
         public Guid Id { get; set; }
-        public string Code { get; set; } = null!;
         public Guid StadiumId { get; set; }
+        public int RowNumber { get; set; }
+        public int SeatNumber { get; set; }
     }
 }

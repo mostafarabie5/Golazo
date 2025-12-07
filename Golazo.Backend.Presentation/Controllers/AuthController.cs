@@ -78,7 +78,7 @@ namespace Golazo.Backend.Presentation.Controllers
                 HttpOnly = true,
                 Expires = DateTimeOffset.UtcNow.AddDays(expiredDuration),
                 Secure = true,
-                SameSite = SameSiteMode.Strict
+                SameSite = SameSiteMode.None
             };
 
             HttpContext.Response.Cookies.Append("AccessToken", resultDto.Token!, cookie);
@@ -103,7 +103,7 @@ namespace Golazo.Backend.Presentation.Controllers
                 HttpOnly = true,
                 Expires = DateTimeOffset.UtcNow.AddDays(expiredDuration),
                 Secure = true,
-                SameSite = SameSiteMode.Strict
+                SameSite = SameSiteMode.None
             };
 
             HttpContext.Response.Cookies.Append("AccessToken", resultDto.Token!, cookie);

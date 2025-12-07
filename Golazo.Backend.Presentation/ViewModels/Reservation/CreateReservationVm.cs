@@ -6,7 +6,6 @@ namespace Golazo.Backend.Presentation.ViewModels
     public class CreateReservationVm
     {
         public Guid MatchId { get; set; }
-        public Guid UserId { get; set; }
         public Guid SeatId { get; set; }
 
         [StringLength(20)]
