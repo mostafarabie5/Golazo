@@ -100,5 +100,9 @@ namespace Golazo.Backend.Infrastructure.Repositories
         {
             await _context.Set<T>().Where(predicate).ExecuteDeleteAsync();
         }
+        public async Task<T?> GetById(Guid id)
+        {
+            return await _context.Set<T>().FindAsync(id);
+        }
     }
 }

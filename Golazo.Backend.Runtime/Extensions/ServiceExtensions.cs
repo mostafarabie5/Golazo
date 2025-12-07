@@ -30,6 +30,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<ITeamUseCase, TeamUseCase>();
             services.AddScoped<IMatchUseCase, MatchUseCase>();
             services.AddScoped<ISeatUseCase, SeatUseCase>();
+            services.AddScoped<IReservationUseCase, ReservationUseCase>();
         }
         public static void RegisterServices(this IServiceCollection services)
         {

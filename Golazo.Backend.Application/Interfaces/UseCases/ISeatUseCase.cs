@@ -4,6 +4,5 @@ namespace Golazo.Backend.Application.Interfaces
 {
     public interface ISeatUseCase
     {
-        Task GetMatchSeatsWebSocketHandler(HttpContext context);
     }
 }

@@ -311,6 +311,16 @@ namespace Golazo.Backend.Infrastructure.Migrations
                     b.Property<Guid>("SeatId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("CreditCardNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("PinNumber")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 

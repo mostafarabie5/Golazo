@@ -15,6 +15,8 @@ namespace Golazo.Backend.Infrastructure.Configurations
             builder.Property(p => p.MatchId).IsRequired();
             builder.Property(p => p.UserId).IsRequired();
             builder.Property(p => p.SeatId).IsRequired();
+            builder.Property(p => p.CreditCardNumber).IsRequired().HasMaxLength(20);
+            builder.Property(p => p.PinNumber).IsRequired().HasMaxLength(10);
 
             #endregion
 
