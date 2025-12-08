@@ -65,5 +65,17 @@ namespace Golazo.Backend.Presentation.Controllers
                 StatusCodes.Status200OK,
                 _mapper.Map<TeamInfoResponse>(resultDto)));
         }
+
+        [Authorize(Roles = "Manager")]
+        [HttpDelete("{teamId}")]
+        [Produces("application/json")]
+        [ProducesResponseType<TeamInfoResponse>(StatusCodes.Status204NoContent)]
+        public async Task<IActionResult> DeleteTeam([FromRoute] Guid teamId)
+        {
+            _logger.LogInformation("Deleting team with ID: {TeamId}", teamId);
+            await _teamUseCase.DeleteTeam(teamId);
+            return NoContent();
+        }
+
     }
 }

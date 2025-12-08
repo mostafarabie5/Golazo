@@ -2,6 +2,7 @@
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.UseCases;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -71,6 +72,17 @@ namespace Golazo.Backend.Presentation.Controllers
         {
             var resultDto = await _matchUseCase.GetMatch(matchId);
             return Ok(ApiResponse<MatchInfoResponse>.SuccessResponse("", StatusCodes.Status200OK, _mapper.Map<MatchInfoResponse>(resultDto)));
+        }
+
+        [Authorize(Roles = "Manager")]
+        [HttpDelete("{matchId}")]
+        [Produces("application/json")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> DeleteMatch([FromRoute] Guid matchId)
+        {
+            await _matchUseCase.DeleteMatch(matchId);
+            return NoContent();
         }
     }
 }

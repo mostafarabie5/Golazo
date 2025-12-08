@@ -7,5 +7,6 @@ namespace Golazo.Backend.Application.Interfaces
         Task<TeamInfoDto> CreateTeam(CreateTeamDto createTeamDto);
         Task<PaginatedResultDto<TeamInfoDto>> GetTeam(GetTeamFilterDto filter);
         Task<TeamInfoDto> GetTeam(Guid teamId);
+        Task DeleteTeam(Guid teamId);
     }
 }

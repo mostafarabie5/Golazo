@@ -73,6 +73,12 @@ namespace Golazo.Backend.Application.UseCases
                 throw new NotFoundException("Team");
             return _mapper.Map<TeamInfoDto>(team);
         }
-
+        public async Task DeleteTeam(Guid teamId)
+        {
+            var team = await _teamRepository.FindOneAsync(t => t.Id == teamId) ?? throw new NotFoundException("Team");
+            _logger.LogInformation("Deleting team: {TeamName} with ID: {TeamId}", team.Name, team.Id);
+            _teamRepository.DeleteAsync(team);
+            await _unitOfWork.SaveChangesAsync();
+        }
     }
 }

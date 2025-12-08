@@ -68,5 +68,16 @@ namespace Golazo.Backend.Presentation.Controllers
             var resultDto = await _stadiumUseCase.GetStadium(stadiumId);
             return Ok(ApiResponse<StadiumInfoResponse>.SuccessResponse("Getting Stadium Succesfully", StatusCodes.Status200OK, _mapper.Map<StadiumInfoResponse>(resultDto)));
         }
+
+        [Authorize(Roles = "Manager")]
+        [HttpDelete("{stadiumId}")]
+        [Produces("application/json")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> DeleteStadium([FromRoute] Guid stadiumId)
+        {
+            await _stadiumUseCase.DeleteStadium(stadiumId);
+            return NoContent();
+        }
     }
 }

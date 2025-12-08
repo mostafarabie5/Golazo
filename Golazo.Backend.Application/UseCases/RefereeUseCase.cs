@@ -65,5 +65,15 @@ namespace Golazo.Backend.Application.UseCases
 
             return _mapper.Map<RefereeInfoDto>(referee);
         }
+        public async Task DeleteReferee(Guid refereeId)
+        {
+            var referee = await _refereeRepository.FindOneAsync(predicate: r => r.Id == refereeId, tracking: true);
+            if (referee == null)
+            {
+                throw new NotFoundException("Referee");
+            }
+            _refereeRepository.DeleteAsync(referee);
+            await _unitOfWork.SaveChangesAsync();
+        }
     }
 }

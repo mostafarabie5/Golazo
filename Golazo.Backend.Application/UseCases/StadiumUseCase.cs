@@ -97,5 +97,11 @@ namespace Golazo.Backend.Application.UseCases
 
             return _mapper.Map<StadiumInfoDto>(stadium);
         }
+        public async Task DeleteStadium(Guid stadiumId)
+        {
+            Stadium stadium = await _stadiumRespository.FindOneAsync(s => s.Id == stadiumId) ?? throw new NotFoundException("Stadium");
+            _stadiumRespository.DeleteAsync(stadium);
+            await _unitOfWork.SaveChangesAsync();
+        }
     }
 }

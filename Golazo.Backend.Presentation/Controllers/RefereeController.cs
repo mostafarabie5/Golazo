@@ -2,6 +2,7 @@
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.UseCases;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -70,6 +71,17 @@ namespace Golazo.Backend.Presentation.Controllers
                     "Successfully retrieving referee info",
                     StatusCodes.Status200OK,
                     _mapper.Map<RefereeInfoResponse>(resultDto)));
+        }
+
+        [Authorize(Roles = "Manager")]
+        [HttpDelete("{refereeId}")]
+        [Produces("application/json")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> DeleteReferee([FromRoute] Guid refereeId)
+        {
+            await _refereeUseCase.DeleteReferee(refereeId);
+            return NoContent();
         }
     }
 }

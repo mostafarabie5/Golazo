@@ -8,5 +8,6 @@ namespace Golazo.Backend.Application.Interfaces
         Task<MatchInfoDto> UpdateMatch(Guid matchId, CreateMatchDto createMatchDto);
         Task<PaginatedResultDto<MatchInfoDto>> GetMatch(GetMatchFilterDto filter);
         Task<MatchInfoDto> GetMatch(Guid matchId);
+        Task DeleteMatch(Guid matchId);
     }
 }

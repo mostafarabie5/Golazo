@@ -70,5 +70,16 @@ namespace Golazo.Backend.Presentation.Controllers
                     StatusCodes.Status200OK,
                     _mapper.Map<LinesmanInfoResponse>(resultDto)));
         }
+
+        [Authorize(Roles = "Manager")]
+        [HttpDelete("{linesmanId}")]
+        [Produces("application/json")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> DeleteLinesman([FromRoute] Guid linesmanId)
+        {
+            await _linesmanUseCase.DeleteLinesman(linesmanId);
+            return NoContent();
+        }
     }
 }

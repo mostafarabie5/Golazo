@@ -1,6 +1,7 @@
 ﻿using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Golazo.Backend.Infrastructure.Repositories
 {
@@ -51,6 +52,11 @@ namespace Golazo.Backend.Infrastructure.Repositories
         {
             var users = await _userManager.GetUsersInRoleAsync(role);
             return users.ToList();
+        }
+        public async Task GetUserCount(string role)
+        {
+            //_context.Roles.Where(r=>r.Name)
+            //_context.UserRoles.Where(ur=>ur)
         }
     }
 }

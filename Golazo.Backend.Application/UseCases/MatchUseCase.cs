@@ -153,5 +153,11 @@ namespace Golazo.Backend.Application.UseCases
                 throw new NotFoundException("Match");
             return _mapper.Map<MatchInfoDto>(match);
         }
+        public async Task DeleteMatch(Guid matchId)
+        {
+            var match = await _matchRepository.FindOneAsync(m => m.Id == matchId, tracking: true) ?? throw new NotFoundException("Match");
+            _matchRepository.DeleteAsync(match);
+            await _unitOfWork.SaveChangesAsync();
+        }
     }
 }

@@ -22,6 +22,7 @@ namespace Golazo.Backend.Domain.Interfaces
         public void Update(T entity);
         Task<int> GetCount(Expression<Func<T, bool>> predicate);
         Task DeleteAsync(Expression<Func<T, bool>> predicate);
+        void DeleteAsync(T entity);
         Task<T?> GetById(Guid id);
     }
 }
