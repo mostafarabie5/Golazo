@@ -2,6 +2,7 @@
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Application.Exceptions;
 using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Domain.Enums;
 using Golazo.Backend.Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,7 +19,6 @@ namespace Golazo.Backend.Application.Services
         private readonly IServiceProvider _serviceProvider;
         private readonly ILogger<GetMatchSeatsWebSocketHandler> _logger;
 
-        // Track which match each socket is watching
         private static readonly ConcurrentDictionary<WebSocket, Guid> _socketMatchMap = new();
 
         public GetMatchSeatsWebSocketHandler(
@@ -34,6 +34,26 @@ namespace Golazo.Backend.Application.Services
             if (!context.WebSockets.IsWebSocketRequest)
             {
                 context.Response.StatusCode = 400;
+                await context.Response.WriteAsync("WebSocket request expected");
+                return;
+            }
+
+            if (!context.User.Identity?.IsAuthenticated ?? true)
+            {
+                context.Response.StatusCode = 401;
+                _logger.LogWarning("Unauthorized WebSocket connection attempt from IP {IP}", context.Connection.RemoteIpAddress);
+                await context.Response.WriteAsync("Authentication required");
+                return;
+            }
+
+            var requiredRoles = new[] { UserRoles.Admin.ToString(), UserRoles.Fan.ToString() };
+            var hasRole = requiredRoles.Any(role => context.User.IsInRole(role));
+
+            if (!hasRole)
+            {
+                context.Response.StatusCode = 403;
+                _logger.LogWarning("Forbidden WebSocket connection attempt from User {UserId}", context.User.Identity.Name);
+                await context.Response.WriteAsync("Insufficient permissions");
                 return;
             }
 
@@ -51,13 +71,11 @@ namespace Golazo.Backend.Application.Services
             {
                 socket = await context.WebSockets.AcceptWebSocketAsync();
 
-                // Register socket with manager and track its match
                 CustomWebSocketManager.Add(socket);
                 _socketMatchMap.TryAdd(socket, matchId);
 
                 _logger.LogInformation("WebSocket connected for match {MatchId}", matchId);
 
-                // Send initial seat data
                 await SendSeatsToClient(socket, matchId);
 
                 var buffer = new byte[1024 * 4];
@@ -74,7 +92,6 @@ namespace Golazo.Backend.Application.Services
                         break;
                     }
 
-                    // Handle ping/refresh requests
                     if (result.MessageType == WebSocketMessageType.Text)
                     {
                         var message = Encoding.UTF8.GetString(buffer, 0, result.Count);
@@ -105,7 +122,6 @@ namespace Golazo.Backend.Application.Services
                     }
                     catch
                     {
-                        // Ignore errors when sending error message
                     }
                 }
             }
@@ -113,11 +129,9 @@ namespace Golazo.Backend.Application.Services
             {
                 if (socket != null)
                 {
-                    // Remove from tracking
                     _socketMatchMap.TryRemove(socket, out _);
                     CustomWebSocketManager.TryRemove(socket);
 
-                    // Close connection gracefully
                     if (socket.State == WebSocketState.Open || socket.State == WebSocketState.CloseReceived)
                     {
                         try

@@ -14,5 +14,6 @@ namespace Golazo.Backend.Application.Dtos
         public Gender Gender { get; set; }
         public List<UserRoles> Roles { get; set; } = new List<UserRoles>();
         public string? Token { get; set; }
+        public bool EmailConfirmed { get; set; }
     }
 }
