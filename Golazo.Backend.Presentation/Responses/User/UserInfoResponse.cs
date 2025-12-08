@@ -14,5 +14,6 @@ namespace Golazo.Backend.Presentation.Responses
         public string? Address { get; set; }
         public Gender Gender { get; set; }
         public List<UserRoles> Roles { get; set; } = new List<UserRoles>();
+        public bool EmailConfirmed { get; set; }
     }
 }

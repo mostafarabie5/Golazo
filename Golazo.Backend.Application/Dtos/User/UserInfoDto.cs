@@ -13,5 +13,7 @@ namespace Golazo.Backend.Application.Dtos
         public string City { get; set; } = null!;
         public string? Address { get; set; }
         public Gender Gender { get; set; }
+        public List<UserRoles> Roles { get; set; } = new List<UserRoles>();
+        public bool EmailConfirmed { get; set; }
     }
 }

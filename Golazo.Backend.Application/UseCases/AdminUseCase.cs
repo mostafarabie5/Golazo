@@ -4,6 +4,7 @@ using Golazo.Backend.Application.Exceptions;
 using Golazo.Backend.Application.Interfaces;
 using Golazo.Backend.Application.Utils;
 using Golazo.Backend.Domain.Entities;
+using Golazo.Backend.Domain.Enums;
 using Golazo.Backend.Domain.Interfaces;
 using Golazo.Backend.Domain.Settings;
 using Microsoft.Extensions.Options;
@@ -100,7 +101,6 @@ namespace Golazo.Backend.Application.UseCases
                 userIds = usersWithRole.Select(user => user.Id).ToList();
             }
 
-
             Expression<Func<AppUser, bool>> predicate = u => (string.IsNullOrEmpty(filter.Email) || u.Email!.Contains(filter.Email)) &&
                 (string.IsNullOrEmpty(filter.UserName) || (u.UserName != null && u.UserName!.Contains(filter.UserName))) &&
                 (string.IsNullOrEmpty(filter.FirstName) || u.FirstName.Contains(filter.FirstName)) &&
@@ -121,15 +121,32 @@ namespace Golazo.Backend.Application.UseCases
 
             int totalCount = await _userRepository.GetCount(predicate);
 
+            var userDtos = _mapper.Map<List<UserInfoDto>>(users);
+
+            for (int i = 0; i < users.Count; i++)
+            {
+                var rolesStr = await _userRepository.GetUserRole(users[i]);
+
+                userDtos[i].Roles = rolesStr
+                    .Select(role => Enum.Parse<UserRoles>(role, true))
+                    .ToList();
+            }
+
             var result = new PaginatedResultDto<UserInfoDto>
             {
-                Items = _mapper.Map<List<UserInfoDto>>(users),
+                Items = userDtos,
                 PageIndex = filter.Page,
                 PageSize = filter.Count,
                 TotalCount = totalCount,
             };
 
             return result;
+        }
+        public async Task GetUserStats()
+        {
+            //int approvedUserCount = await _userRepository.GetCount(predicate: u => u.EmailConfirmed == true);
+            //int managerCount = await _userRepository.GetCount(
+            //    predicate:u=>u.UserRol)
         }
     }
 }
