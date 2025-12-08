@@ -2,6 +2,7 @@
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Application.Exceptions;
 using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Domain.Enums;
 using Golazo.Backend.Domain.Interfaces;
 using Microsoft.Extensions.Logging;
 
@@ -39,7 +40,11 @@ namespace Golazo.Backend.Application.UseCases
         public async Task<UserInfoDto> GetUserInfo(Guid userId)
         {
             var user = await _userRepository.FindByIdAsync(userId) ?? throw new NotFoundException("User");
-            return _mapper.Map<UserInfoDto>(user);
+            var roles = await _userRepository.GetUserRole(user);
+            var resultDto = _mapper.Map<UserInfoDto>(user);
+
+            resultDto.Roles = roles.Select(role => Enum.Parse<UserRoles>(role)).ToList();
+            return resultDto;
         }
     }
 }
