@@ -11,10 +11,12 @@ namespace Golazo.Backend.Runtime.Mapping
         public ReservationMapping()
         {
             CreateMap<CreateReservationVm, CreateReservationDto>();
+            CreateMap<ReservationFilterVm, ReservationFilterDto>();
             CreateMap<CreateReservationDto, Reservation>();
 
             CreateMap<Reservation, ReservationInfoDto>();
             CreateMap<ReservationInfoDto, ReservationInfoResponse>();
+            CreateMap<PaginatedResultDto<ReservationInfoDto>, PaginatedResultResponse<ReservationInfoResponse>>();
         }
     }
 }

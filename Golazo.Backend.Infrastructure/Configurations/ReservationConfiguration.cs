@@ -41,6 +41,7 @@ namespace Golazo.Backend.Infrastructure.Configurations
 
             builder.HasIndex(r => r.UserId);
             builder.HasIndex(r => r.MatchId);
+            builder.HasIndex(r => new { r.MatchId, r.SeatId }).IsUnique();
 
             #endregion
         }

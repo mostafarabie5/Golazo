@@ -342,6 +342,9 @@ namespace Golazo.Backend.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
+                    b.HasIndex("MatchId", "SeatId")
+                        .IsUnique();
+
                     b.ToTable("Reservations");
                 });
 

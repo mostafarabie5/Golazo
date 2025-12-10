@@ -115,5 +115,59 @@ namespace Golazo.Backend.Application.UseCases
             await _reservationRepository.DeleteAsync(predicate);
             await _wsHandler.BroadcastSeatsAsync(reservation.MatchId, _serviceProvider);
         }
+        public async Task<PaginatedResultDto<ReservationInfoDto>> GetReservation(Guid userId, ReservationFilterDto filter)
+        {
+            Expression<Func<Reservation, object>>[] includes =
+            {
+                r=>r.Seat,
+                r=>r.Match,
+                r=>r.Match.HomeTeam,
+                r=>r.Match.AwayTeam,
+                r=>r.Match.Stadium,
+                r=>r.Match.Referee,
+                r=>r.Match.Linesman1,
+                r=>r.Match.Linesman2,
+                r=>r.User
+            };
+
+            Expression<Func<Reservation, bool>> predicate = r => r.UserId == userId;
+
+            var reservations = await _reservationRepository.GetAllAsync(
+                predicate: predicate,
+                page: filter.Page,
+                count: filter.Count,
+                includes: includes);
+
+            int totalCount = await _reservationRepository.GetCount(predicate);
+
+            return new PaginatedResultDto<ReservationInfoDto>
+            {
+                Items = _mapper.Map<List<ReservationInfoDto>>(reservations),
+                PageIndex = filter.Page,
+                PageSize = filter.Count,
+                TotalCount = totalCount
+            };
+        }
+        public async Task<ReservationInfoDto> GetReservationById(Guid userId, Guid reservationId)
+        {
+            Expression<Func<Reservation, object>>[] includes =
+            {
+                r=>r.Seat,
+                r=>r.Match,
+                r=>r.Match.HomeTeam,
+                r=>r.Match.AwayTeam,
+                r=>r.Match.Stadium,
+                r=>r.Match.Referee,
+                r=>r.Match.Linesman1,
+                r=>r.Match.Linesman2,
+                r=>r.User
+            };
+
+            var reservation = await _reservationRepository.FindOneAsync(
+                predicate: r => r.Id == reservationId && r.UserId == userId,
+                includes: includes) ?? throw new NotFoundException("Reservation");
+
+            return _mapper.Map<ReservationInfoDto>(reservation);
+        }
     }
 }

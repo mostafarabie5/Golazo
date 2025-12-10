@@ -38,24 +38,24 @@ namespace Golazo.Backend.Application.Services
                 return;
             }
 
-            if (!context.User.Identity?.IsAuthenticated ?? true)
-            {
-                context.Response.StatusCode = 401;
-                _logger.LogWarning("Unauthorized WebSocket connection attempt from IP {IP}", context.Connection.RemoteIpAddress);
-                await context.Response.WriteAsync("Authentication required");
-                return;
-            }
+            //if (!context.User.Identity?.IsAuthenticated ?? true)
+            //{
+            //    context.Response.StatusCode = 401;
+            //    _logger.LogWarning("Unauthorized WebSocket connection attempt from IP {IP}", context.Connection.RemoteIpAddress);
+            //    await context.Response.WriteAsync("Authentication required");
+            //    return;
+            //}
 
-            var requiredRoles = new[] { UserRoles.Admin.ToString(), UserRoles.Fan.ToString() };
-            var hasRole = requiredRoles.Any(role => context.User.IsInRole(role));
+            //var requiredRoles = new[] { UserRoles.Admin.ToString(), UserRoles.Fan.ToString() };
+            //var hasRole = requiredRoles.Any(role => context.User.IsInRole(role));
 
-            if (!hasRole)
-            {
-                context.Response.StatusCode = 403;
-                _logger.LogWarning("Forbidden WebSocket connection attempt from User {UserId}", context.User.Identity.Name);
-                await context.Response.WriteAsync("Insufficient permissions");
-                return;
-            }
+            //if (!hasRole)
+            //{
+            //    context.Response.StatusCode = 403;
+            //    _logger.LogWarning("Forbidden WebSocket connection attempt from User {UserId}", context.User.Identity.Name);
+            //    await context.Response.WriteAsync("Insufficient permissions");
+            //    return;
+            //}
 
             var matchIdStr = context.Request.Query["matchId"];
             if (string.IsNullOrEmpty(matchIdStr) || !Guid.TryParse(matchIdStr, out var matchId))
@@ -89,6 +89,11 @@ namespace Golazo.Backend.Application.Services
                     if (result.MessageType == WebSocketMessageType.Close)
                     {
                         _logger.LogInformation("Client requested close for match {MatchId}", matchId);
+                        await socket.CloseAsync(
+                        WebSocketCloseStatus.NormalClosure,
+                        "Closing",
+                        CancellationToken.None
+                    );
                         break;
                     }
 

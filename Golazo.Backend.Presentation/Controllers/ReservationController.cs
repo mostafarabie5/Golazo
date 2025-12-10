@@ -50,5 +50,36 @@ namespace Golazo.Backend.Presentation.Controllers
             await _reservationUseCase.CancelReservation(userId, id);
             return NoContent();
         }
+
+
+        [Authorize(Roles = "Fan")]
+        [HttpGet]
+        [Produces("application/json")]
+        [ProducesResponseType<PaginatedResultResponse<ReservationInfoResponse>>(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> GetReservation([FromQuery] ReservationFilterVm body)
+        {
+            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var resultDto = await _reservationUseCase.GetReservation(userId, _mapper.Map<ReservationFilterDto>(body));
+            return Ok(ApiResponse<PaginatedResultResponse<ReservationInfoResponse>>.SuccessResponse(
+                "",
+                StatusCodes.Status200OK,
+                _mapper.Map<PaginatedResultResponse<ReservationInfoResponse>>(resultDto)));
+        }
+
+        [Authorize(Roles = "Fan")]
+        [HttpGet("{reservationId}")]
+        [Produces("application/json")]
+        [ProducesResponseType<ReservationInfoResponse>(StatusCodes.Status200OK)]
+        [MapToApiVersion(1)]
+        public async Task<IActionResult> GetReservationById([FromRoute] Guid reservationId)
+        {
+            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var resultDto = await _reservationUseCase.GetReservationById(userId, reservationId);
+            return Ok(ApiResponse<ReservationInfoResponse>.SuccessResponse(
+                "",
+                StatusCodes.Status200OK,
+                _mapper.Map<ReservationInfoResponse>(resultDto)));
+        }
     }
 }
