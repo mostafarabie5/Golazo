@@ -13,6 +13,7 @@ using Golazo.Backend.Infrastructure.Identity;
 using Golazo.Backend.Infrastructure.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
 using System.Text;
@@ -39,7 +40,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddSingleton<IBackgroundTaskQueue, BackgroundTaskQueue>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IJwtService, JwtService>();
-            services.AddSingleton<IFrontendSettings>(sp => sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<FrontendSettings>>().Value);
+            services.AddSingleton<IFrontendSettings>(sp => sp.GetRequiredService<IOptions<FrontendSettings>>().Value);
             services.AddHostedService<WorkerService>();
             services.AddSingleton<IGetMatchSeatsWebSocketHandler, GetMatchSeatsWebSocketHandler>();
         }
