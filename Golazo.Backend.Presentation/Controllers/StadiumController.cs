@@ -2,7 +2,7 @@
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Application.Dtos.Stadium;
-using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.Interfaces.UseCases.Stadiums;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -17,13 +17,25 @@ namespace Golazo.Backend.Presentation.Controllers
     [Route("api/v{v:apiversion}/[controller]")]
     public class StadiumController : ControllerBase
     {
-        private readonly IStadiumUseCase _stadiumUseCase;
+        private readonly ICreateStadiumUseCase _createStadiumUseCase;
+        private readonly IGetStadiumsUseCase _getStadiumsUseCase;
+        private readonly IGetStadiumByIdUseCase _getStadiumByIdUseCase;
+        private readonly IDeleteStadiumUseCase _deleteStadiumUseCase;
         private readonly IMapper _mapper;
         private readonly ILogger<StadiumController> _logger;
 
-        public StadiumController(IStadiumUseCase stadiumUseCase, IMapper mapper, ILogger<StadiumController> logger)
+        public StadiumController(
+            ICreateStadiumUseCase createStadiumUseCase,
+            IGetStadiumsUseCase getStadiumsUseCase,
+            IGetStadiumByIdUseCase getStadiumByIdUseCase,
+            IDeleteStadiumUseCase deleteStadiumUseCase,
+            IMapper mapper,
+            ILogger<StadiumController> logger)
         {
-            _stadiumUseCase = stadiumUseCase;
+            _createStadiumUseCase = createStadiumUseCase;
+            _getStadiumsUseCase = getStadiumsUseCase;
+            _getStadiumByIdUseCase = getStadiumByIdUseCase;
+            _deleteStadiumUseCase = deleteStadiumUseCase;
             _mapper = mapper;
             _logger = logger;
         }
@@ -36,7 +48,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> CreateStadium([FromBody] CreateStadiumVm body)
         {
-            var resultDto = await _stadiumUseCase.CreateStadiumAsync(_mapper.Map<CreateStadiumDto>(body));
+            var resultDto = await _createStadiumUseCase.ExecuteAsync(_mapper.Map<CreateStadiumDto>(body));
 
             return Created("",
                 ApiResponse<StadiumInfoResponse>.SuccessResponse(
@@ -51,7 +63,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> GetStadiums([FromQuery] GetStadiumsFilterVm body)
         {
-            var resultDto = await _stadiumUseCase.GetStadiums(_mapper.Map<GetStadiumFilterDto>(body));
+            var resultDto = await _getStadiumsUseCase.ExecuteAsync(_mapper.Map<GetStadiumFilterDto>(body));
             return Ok(ApiResponse<PaginatedResultResponse<StadiumInfoResponse>>.SuccessResponse(
                 "Retrieving Stadiums Successfully",
                 StatusCodes.Status200OK,
@@ -65,7 +77,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> GetStadium([FromRoute] Guid stadiumId)
         {
-            var resultDto = await _stadiumUseCase.GetStadium(stadiumId);
+            var resultDto = await _getStadiumByIdUseCase.ExecuteAsync(stadiumId);
             return Ok(ApiResponse<StadiumInfoResponse>.SuccessResponse("Getting Stadium Succesfully", StatusCodes.Status200OK, _mapper.Map<StadiumInfoResponse>(resultDto)));
         }
 
@@ -76,7 +88,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> DeleteStadium([FromRoute] Guid stadiumId)
         {
-            await _stadiumUseCase.DeleteStadium(stadiumId);
+            await _deleteStadiumUseCase.ExecuteAsync(stadiumId);
             return NoContent();
         }
     }

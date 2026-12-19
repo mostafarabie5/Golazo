@@ -1,8 +1,7 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces;
-using Golazo.Backend.Application.UseCases;
+using Golazo.Backend.Application.Interfaces.UseCases.Referees;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -19,12 +18,24 @@ namespace Golazo.Backend.Presentation.Controllers
     public class RefereeController : ControllerBase
     {
         private readonly ILogger<RefereeController> _logger;
-        private readonly IRefereeUseCase _refereeUseCase;
+        private readonly ICreateRefereeUseCase _createRefereeUseCase;
+        private readonly IGetRefereesUseCase _getRefereesUseCase;
+        private readonly IGetRefereeByIdUseCase _getRefereeByIdUseCase;
+        private readonly IDeleteRefereeUseCase _deleteRefereeUseCase;
         private readonly IMapper _mapper;
 
-        public RefereeController(ILogger<RefereeController> logger, IRefereeUseCase refereeUseCase, IMapper mapper)
+        public RefereeController(
+            ILogger<RefereeController> logger,
+            ICreateRefereeUseCase createRefereeUseCase,
+            IGetRefereesUseCase getRefereesUseCase,
+            IGetRefereeByIdUseCase getRefereeByIdUseCase,
+            IDeleteRefereeUseCase deleteRefereeUseCase,
+            IMapper mapper)
         {
-            _refereeUseCase = refereeUseCase;
+            _createRefereeUseCase = createRefereeUseCase;
+            _getRefereesUseCase = getRefereesUseCase;
+            _getRefereeByIdUseCase = getRefereeByIdUseCase;
+            _deleteRefereeUseCase = deleteRefereeUseCase;
             _logger = logger;
             _mapper = mapper;
         }
@@ -37,7 +48,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> CreateReferee([FromBody] CreateRefereeVm body)
         {
-            var resultDto = await _refereeUseCase.CreateReferee(_mapper.Map<CreateRefereeDto>(body));
+            var resultDto = await _createRefereeUseCase.ExecuteAsync(_mapper.Map<CreateRefereeDto>(body));
             return Created("",
                 ApiResponse<RefereeInfoResponse>.SuccessResponse(
                     "Referee is created successfully",
@@ -51,7 +62,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> GetReferees([FromQuery] GetRefereeFilterVm body)
         {
-            var resultDto = await _refereeUseCase.GetReferee(_mapper.Map<GetRefereeFilterDto>(body));
+            var resultDto = await _getRefereesUseCase.ExecuteAsync(_mapper.Map<GetRefereeFilterDto>(body));
             return Ok(
                 ApiResponse<PaginatedResultResponse<RefereeInfoResponse>>.SuccessResponse(
                     "Successfully retrieving referees",
@@ -65,7 +76,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> GetReferee([FromRoute] Guid refereeId)
         {
-            var resultDto = await _refereeUseCase.GetReferee(refereeId);
+            var resultDto = await _getRefereeByIdUseCase.ExecuteAsync(refereeId);
             return Ok(
                 ApiResponse<RefereeInfoResponse>.SuccessResponse(
                     "Successfully retrieving referee info",
@@ -80,7 +91,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> DeleteReferee([FromRoute] Guid refereeId)
         {
-            await _refereeUseCase.DeleteReferee(refereeId);
+            await _deleteRefereeUseCase.ExecuteAsync(refereeId);
             return NoContent();
         }
     }
