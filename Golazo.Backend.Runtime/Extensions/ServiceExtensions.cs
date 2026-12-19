@@ -3,6 +3,7 @@ using Golazo.Backend.Application.Interfaces;
 using Golazo.Backend.Infrastructure.Email;
 using Golazo.Backend.Infrastructure.WebSockets;
 using Golazo.Backend.Application.Exceptions;
+using Golazo.Backend.Application.Services;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Interfaces;
 using Golazo.Backend.Infrastructure.Settings;
@@ -42,6 +43,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddSingleton<IBackgroundTaskQueue, BackgroundTaskQueue>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IJwtService, JwtService>();
+            services.AddScoped<IOtpIssuer, OtpIssuer>();
             services.AddSingleton<IFrontendSettings>(sp => sp.GetRequiredService<IOptions<FrontendSettings>>().Value);
             services.AddHostedService<WorkerService>();
             services.AddSingleton<GetMatchSeatsWebSocketHandler>();

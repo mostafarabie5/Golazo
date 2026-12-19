@@ -1,7 +1,7 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.Interfaces.UseCases.Users;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -19,13 +19,19 @@ namespace Golazo.Backend.Presentation.Controllers
     {
         private readonly IMapper _mapper;
         private readonly ILogger<UserController> _logger;
-        private readonly IUserUseCase _userUseCase;
+        private readonly IUpdateUserInfoUseCase _updateUserInfoUseCase;
+        private readonly IGetUserInfoUseCase _getUserInfoUseCase;
 
-        public UserController(IMapper mapper, ILogger<UserController> logger, IUserUseCase userUseCase)
+        public UserController(
+            IMapper mapper,
+            ILogger<UserController> logger,
+            IUpdateUserInfoUseCase updateUserInfoUseCase,
+            IGetUserInfoUseCase getUserInfoUseCase)
         {
             _mapper = mapper;
             _logger = logger;
-            _userUseCase = userUseCase;
+            _updateUserInfoUseCase = updateUserInfoUseCase;
+            _getUserInfoUseCase = getUserInfoUseCase;
         }
 
         [Authorize]
@@ -37,7 +43,7 @@ namespace Golazo.Backend.Presentation.Controllers
         public async Task<IActionResult> UpdateUserInfo([FromBody] UpdateUserInfoVm body)
         {
             Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var resultDto = await _userUseCase.UpdateUserInfo(userId, _mapper.Map<UpdateUserInfoDto>(body));
+            var resultDto = await _updateUserInfoUseCase.ExecuteAsync(userId, _mapper.Map<UpdateUserInfoDto>(body));
             return Ok(ApiResponse<UserInfoResponse>.SuccessResponse("Update the info successfully", StatusCodes.Status200OK, _mapper.Map<UserInfoResponse>(resultDto)));
         }
 
@@ -49,7 +55,7 @@ namespace Golazo.Backend.Presentation.Controllers
         public async Task<IActionResult> GetUserInfo()
         {
             Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var resultDto = await _userUseCase.GetUserInfo(userId);
+            var resultDto = await _getUserInfoUseCase.ExecuteAsync(userId);
             return Ok(ApiResponse<UserInfoResponse>.SuccessResponse("Update the info successfully", StatusCodes.Status200OK, _mapper.Map<UserInfoResponse>(resultDto)));
         }
     }

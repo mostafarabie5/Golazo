@@ -1,5 +1,5 @@
 ﻿using Asp.Versioning;
-using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.Interfaces.UseCases.Auth;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Golazo.Backend.Presentation.ViewModels;
@@ -19,14 +19,30 @@ namespace Golazo.Backend.Presentation.Controllers
 
     public class AuthController : ControllerBase
     {
-        private readonly IAuthUseCase _authUseCase;
+        private readonly IRegisterFanUseCase _registerFanUseCase;
+        private readonly IRegisterManagerUseCase _registerManagerUseCase;
+        private readonly ILoginUserUseCase _loginUserUseCase;
+        private readonly IConfirmEmailUseCase _confirmEmailUseCase;
+        private readonly IResendVerificationEmailUseCase _resendVerificationEmailUseCase;
         private readonly ILogger<AuthController> _logger;
         private readonly IMapper _mapper;
         private readonly IConfiguration _configuration;
 
-        public AuthController(IAuthUseCase authUseCase, ILogger<AuthController> logger, IMapper mapper, IConfiguration configuration)
+        public AuthController(
+            IRegisterFanUseCase registerFanUseCase,
+            IRegisterManagerUseCase registerManagerUseCase,
+            ILoginUserUseCase loginUserUseCase,
+            IConfirmEmailUseCase confirmEmailUseCase,
+            IResendVerificationEmailUseCase resendVerificationEmailUseCase,
+            ILogger<AuthController> logger,
+            IMapper mapper,
+            IConfiguration configuration)
         {
-            _authUseCase = authUseCase;
+            _registerFanUseCase = registerFanUseCase;
+            _registerManagerUseCase = registerManagerUseCase;
+            _loginUserUseCase = loginUserUseCase;
+            _confirmEmailUseCase = confirmEmailUseCase;
+            _resendVerificationEmailUseCase = resendVerificationEmailUseCase;
             _logger = logger;
             _mapper = mapper;
             _configuration = configuration;
@@ -39,7 +55,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> RegisterFanUser(SignUpVM body)
         {
-            var signupDto = await _authUseCase.RegisterFanAsync(_mapper.Map<SignUpDto>(body));
+            var signupDto = await _registerFanUseCase.ExecuteAsync(_mapper.Map<SignUpDto>(body));
 
             return Created("", ApiResponse<SignUpResponse>.SuccessResponse(
                 "The verficiation email has been sent",
@@ -54,7 +70,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> RegisterManagerUser(SignUpVM body)
         {
-            var signupDto = await _authUseCase.RegisterManagerAsync(_mapper.Map<SignUpDto>(body));
+            var signupDto = await _registerManagerUseCase.ExecuteAsync(_mapper.Map<SignUpDto>(body));
 
             return Created("", ApiResponse<SignUpResponse>.SuccessResponse(
                 "The account has been created. Please wait until admin approval",
@@ -69,7 +85,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> Login(LoginUserVM body)
         {
-            var resultDto = await _authUseCase.LoginUserAsync(_mapper.Map<LoginUserDto>(body));
+            var resultDto = await _loginUserUseCase.ExecuteAsync(_mapper.Map<LoginUserDto>(body));
 
             int expiredDuration = _configuration.GetValue<int>("Tokens:AuthTokenDays");
 
@@ -95,7 +111,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> ConfirmEmail(ConfirmEmailVm body)
         {
-            var resultDto = await _authUseCase.ConfirmEmailAsync(_mapper.Map<ConfirmEmailDto>(body));
+            var resultDto = await _confirmEmailUseCase.ExecuteAsync(_mapper.Map<ConfirmEmailDto>(body));
             int expiredDuration = _configuration.GetValue<int>("Tokens:AuthTokenDays");
 
             var cookie = new CookieOptions
@@ -120,7 +136,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> ResendEmailVerificationCode(ResendEmailVerificationCodeVm body)
         {
-            await _authUseCase.ResendVerificationEmailAsync(body.Email);
+            await _resendVerificationEmailUseCase.ExecuteAsync(body.Email);
 
             return Ok(ApiResponse<UserInfoResponse>.SuccessResponse(
                 "Email Verification Code have been sent",

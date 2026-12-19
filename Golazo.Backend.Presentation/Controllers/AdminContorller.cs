@@ -1,7 +1,7 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.Interfaces.UseCases.Admin;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -18,12 +18,24 @@ namespace Golazo.Backend.Presentation.Controllers
     {
         private readonly ILogger<AdminContorller> _logger;
         private readonly IMapper _mapper;
-        private readonly IAdminUseCase _adminUseCase;
-        public AdminContorller(ILogger<AdminContorller> logger, IMapper mapper, IAdminUseCase adminUseCase)
+        private readonly IGetUnconfirmedAccountsUseCase _getUnconfirmedAccountsUseCase;
+        private readonly IConfirmAccountUseCase _confirmAccountUseCase;
+        private readonly IDeleteUserUseCase _deleteUserUseCase;
+        private readonly IGetUsersUseCase _getUsersUseCase;
+        public AdminContorller(
+            ILogger<AdminContorller> logger,
+            IMapper mapper,
+            IGetUnconfirmedAccountsUseCase getUnconfirmedAccountsUseCase,
+            IConfirmAccountUseCase confirmAccountUseCase,
+            IDeleteUserUseCase deleteUserUseCase,
+            IGetUsersUseCase getUsersUseCase)
         {
             _logger = logger;
             _mapper = mapper;
-            _adminUseCase = adminUseCase;
+            _getUnconfirmedAccountsUseCase = getUnconfirmedAccountsUseCase;
+            _confirmAccountUseCase = confirmAccountUseCase;
+            _deleteUserUseCase = deleteUserUseCase;
+            _getUsersUseCase = getUsersUseCase;
         }
 
         [Authorize(Roles = "Admin")]
@@ -33,7 +45,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> GetUnConfirmedAccounts([FromQuery] UnconfirmedAccountFilterVm filter)
         {
-            var resultDto = await _adminUseCase.GetUnconfirmedAccount(_mapper.Map<UnconfirmedAccountFilterDto>(filter));
+            var resultDto = await _getUnconfirmedAccountsUseCase.ExecuteAsync(_mapper.Map<UnconfirmedAccountFilterDto>(filter));
             return Ok(ApiResponse<PaginatedResultResponse<UserInfoResponse>>.SuccessResponse(
                 "Successfully retrieving unconfirmed account",
                 StatusCodes.Status200OK,
@@ -47,7 +59,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> ConfirmAccount([FromRoute] Guid userId)
         {
-            await _adminUseCase.ConfirmAccount(userId);
+            await _confirmAccountUseCase.ExecuteAsync(userId);
             return NoContent();
         }
 
@@ -56,7 +68,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<IActionResult> DeleteUser([FromRoute] Guid userId)
         {
-            await _adminUseCase.DeleteUser(userId);
+            await _deleteUserUseCase.ExecuteAsync(userId);
             return NoContent();
         }
 
@@ -66,7 +78,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> GetUsers([FromQuery] UserFilterVm filter)
         {
-            var resultDto = await _adminUseCase.GetUsers(_mapper.Map<UserFilterDto>(filter));
+            var resultDto = await _getUsersUseCase.ExecuteAsync(_mapper.Map<UserFilterDto>(filter));
             return Ok(ApiResponse<PaginatedResultResponse<UserInfoResponse>>.SuccessResponse(
                "Successfully retrieving users",
                StatusCodes.Status200OK,
