@@ -1,6 +1,7 @@
 ﻿using Asp.Versioning;
 using Golazo.Backend.Application.Interfaces;
-using Golazo.Backend.Application.Services;
+using Golazo.Backend.Infrastructure.Email;
+using Golazo.Backend.Infrastructure.WebSockets;
 using Golazo.Backend.Application.UseCases;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Interfaces;
@@ -42,7 +43,9 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddScoped<IJwtService, JwtService>();
             services.AddSingleton<IFrontendSettings>(sp => sp.GetRequiredService<IOptions<FrontendSettings>>().Value);
             services.AddHostedService<WorkerService>();
-            services.AddSingleton<IGetMatchSeatsWebSocketHandler, GetMatchSeatsWebSocketHandler>();
+            services.AddSingleton<GetMatchSeatsWebSocketHandler>();
+            services.AddSingleton<IGetMatchSeatsWebSocketHandler>(sp => sp.GetRequiredService<GetMatchSeatsWebSocketHandler>());
+            services.AddSingleton<ISeatBroadcaster>(sp => sp.GetRequiredService<GetMatchSeatsWebSocketHandler>());
         }
         public static void RegisterRepositories(this IServiceCollection services)
         {

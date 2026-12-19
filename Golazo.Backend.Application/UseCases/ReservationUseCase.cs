@@ -11,8 +11,7 @@ namespace Golazo.Backend.Application.UseCases
 {
     public class ReservationUseCase : IReservationUseCase
     {
-        private readonly IServiceProvider _serviceProvider;
-        private readonly IGetMatchSeatsWebSocketHandler _wsHandler;
+        private readonly ISeatBroadcaster _seatBroadcaster;
         private readonly IMatchRepository _matchRepository;
         private readonly IUserRepository _userRepository;
         private readonly IReservationRepository _reservationRepository;
@@ -22,8 +21,7 @@ namespace Golazo.Backend.Application.UseCases
         private readonly ILogger<ReservationUseCase> _logger;
 
         public ReservationUseCase(
-            IServiceProvider serviceProvider,
-            IGetMatchSeatsWebSocketHandler wsHandler,
+            ISeatBroadcaster seatBroadcaster,
             IMatchRepository matchRepository,
             IUserRepository userRepository,
             IReservationRepository reservationRepository,
@@ -32,8 +30,7 @@ namespace Golazo.Backend.Application.UseCases
             IMapper mapper,
             ILogger<ReservationUseCase> logger)
         {
-            _serviceProvider = serviceProvider;
-            _wsHandler = wsHandler;
+            _seatBroadcaster = seatBroadcaster;
             _matchRepository = matchRepository;
             _userRepository = userRepository;
             _reservationRepository = reservationRepository;
@@ -93,7 +90,7 @@ namespace Golazo.Backend.Application.UseCases
             reservation.Match = match;
             reservation.Seat = seat;
 
-            await _wsHandler.BroadcastSeatsAsync(reservation.MatchId, _serviceProvider);
+            await _seatBroadcaster.BroadcastSeatsAsync(reservation.MatchId);
 
             var createdDto = _mapper.Map<ReservationInfoDto>(reservation);
             createdDto.User = _mapper.Map<UserInfoDto>(user);
@@ -114,7 +111,7 @@ namespace Golazo.Backend.Application.UseCases
                 throw new BadHttpRequestException("Reservations cannot be canceled within 3 days of the match.");
 
             await _reservationRepository.DeleteAsync(predicate);
-            await _wsHandler.BroadcastSeatsAsync(reservation.MatchId, _serviceProvider);
+            await _seatBroadcaster.BroadcastSeatsAsync(reservation.MatchId);
         }
         public async Task<PaginatedResultDto<ReservationInfoDto>> GetReservation(Guid userId, ReservationFilterDto filter)
         {
