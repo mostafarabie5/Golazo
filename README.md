@@ -3,7 +3,7 @@
 Backend for the Golazo football match reservation platform. It is built on .NET 9 with layered projects for domain, application, infrastructure, presentation, and runtime concerns. PostgreSQL is the primary datastore, JWT is used for authentication, and Swagger documents the HTTP API.
 
 ## Project Layout
-- `Golazo.Backend.Domain`: Entities, enums (roles, ordering), repository interfaces, and configuration models (`JwtSettings`, `PostgresSettings`, `FrontendSettings`).
+- `Golazo.Backend.Domain`: Entities, enums (roles, ordering), repository interfaces, and configuration models (`JwtOptions`, `PostgresOptions`, `FrontendOptions`).
 - `Golazo.Backend.Application`: Use cases, DTOs/VM mappings, services (email, JWT, WebSocket handling), validation helpers, and domain exceptions.
 - `Golazo.Backend.Infrastructure`: EF Core DbContext, migrations, repository implementations, background worker/queue, and database seeders (roles + default admin).
 - `Golazo.Backend.Presentation`: API controllers, view models, response contracts, middleware (global exception handling), and API versioning.

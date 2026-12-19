@@ -14,11 +14,11 @@ namespace Golazo.Backend.Infrastructure.Authentication
 {
     public class JwtService : IJwtService
     {
-        private readonly JwtSettings _jwtSettings;
+        private readonly JwtOptions _jwtSettings;
         private readonly UserManager<AppUser> _userManager;
         private readonly IConfiguration _configuration;
 
-        public JwtService(IOptions<JwtSettings> jwtSettings, UserManager<AppUser> userManager, IConfiguration configuration)
+        public JwtService(IOptions<JwtOptions> jwtSettings, UserManager<AppUser> userManager, IConfiguration configuration)
         {
             _jwtSettings = jwtSettings.Value;
             _userManager = userManager;

@@ -1,7 +1,8 @@
 ﻿namespace Golazo.Backend.Infrastructure.Authentication
 {
-    public class JwtSettings
+    public class JwtOptions
     {
+        public const string SectionName = "JwtSettings";
         public bool ValidateIssuer { get; set; }
         public bool ValidateAudience { get; set; }
         public string ValidAudience { get; set; } = null!;

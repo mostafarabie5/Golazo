@@ -8,6 +8,7 @@ using Golazo.Backend.Infrastructure.Settings;
 using Golazo.Backend.Infrastructure.Persistence;
 using Golazo.Backend.Infrastructure.Persistence.Options;
 using Golazo.Backend.Infrastructure.Persistence.Seeds;
+using Golazo.Backend.Infrastructure;
 using Golazo.Backend.Presentation.Controllers;
 using Golazo.Backend.Presentation.Extensions;
 using Golazo.Backend.Presentation.Middlewares;
@@ -24,14 +25,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 Env.Load();
 builder.Configuration.AddEnvironmentVariables();
-
-#endregion
-
-#region App Settings & Configuration
-
-builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
-builder.Services.Configure<PostgresSettings>(builder.Configuration.GetSection("Postgres"));
-builder.Services.Configure<FrontendSettings>(builder.Configuration.GetSection("Frontend"));
 
 #endregion
 
@@ -59,30 +52,13 @@ builder.Host.UseSerilog();
 builder.Services.RegisterApiVersioning();
 
 builder.Services.RegisterUseCases();
-builder.Services.RegisterRepositories();
-builder.Services.RegisterServices();
+builder.Services.RegisterApplicationServices();
+builder.Services.AddInfrastructure(builder.Configuration);
 
-builder.Services.RegisterIdentity();
 
 builder.Services.RegisterMappingProfiles();
-builder.Services.RegisterSeeder();
 
-var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? throw new Exception("Jwt Settings are missing");
-builder.Services.RegisterAuthentication(jwtSettings);
 
-# region Configure Database
-
-var postgreSettings = builder.Configuration.GetSection("Postgres").Get<PostgresSettings>() ?? throw new Exception("Postgres Settings are missing");
-string connectionString = $"Host={postgreSettings.Host};Port={postgreSettings.Port};Database={postgreSettings.DB};Username={postgreSettings.User};Password={postgreSettings.Password}";
-
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(connectionString,
-    npgsqlOptions =>
-    {
-        npgsqlOptions.EnableRetryOnFailure(5); // retry 5 times
-        npgsqlOptions.CommandTimeout(180);
-    }));
-#endregion
 
 # region Register Controllers
 builder.Services.AddControllers()
