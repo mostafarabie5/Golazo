@@ -1,8 +1,7 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces;
-using Golazo.Backend.Application.UseCases;
+using Golazo.Backend.Application.Interfaces.UseCases.Matches;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -19,12 +18,27 @@ namespace Golazo.Backend.Presentation.Controllers
     {
         private readonly ILogger<AdminContorller> _logger;
         private readonly IMapper _mapper;
-        private readonly IMatchUseCase _matchUseCase;
-        public MatchController(ILogger<AdminContorller> logger, IMapper mapper, IMatchUseCase matchUseCase)
+        private readonly ICreateMatchUseCase _createMatchUseCase;
+        private readonly IUpdateMatchUseCase _updateMatchUseCase;
+        private readonly IGetMatchesUseCase _getMatchesUseCase;
+        private readonly IGetMatchByIdUseCase _getMatchByIdUseCase;
+        private readonly IDeleteMatchUseCase _deleteMatchUseCase;
+        public MatchController(
+            ILogger<AdminContorller> logger,
+            IMapper mapper,
+            ICreateMatchUseCase createMatchUseCase,
+            IUpdateMatchUseCase updateMatchUseCase,
+            IGetMatchesUseCase getMatchesUseCase,
+            IGetMatchByIdUseCase getMatchByIdUseCase,
+            IDeleteMatchUseCase deleteMatchUseCase)
         {
             _logger = logger;
             _mapper = mapper;
-            _matchUseCase = matchUseCase;
+            _createMatchUseCase = createMatchUseCase;
+            _updateMatchUseCase = updateMatchUseCase;
+            _getMatchesUseCase = getMatchesUseCase;
+            _getMatchByIdUseCase = getMatchByIdUseCase;
+            _deleteMatchUseCase = deleteMatchUseCase;
         }
 
         [Authorize(Roles = "Manager")]
@@ -35,7 +49,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> CreateMatch(CreateMatchVm body)
         {
-            var resultDto = await _matchUseCase.CreateMatch(_mapper.Map<CreateMatchDto>(body));
+            var resultDto = await _createMatchUseCase.ExecuteAsync(_mapper.Map<CreateMatchDto>(body));
             return Created("", ApiResponse<MatchInfoResponse>.SuccessResponse("", StatusCodes.Status201Created, _mapper.Map<MatchInfoResponse>(resultDto)));
         }
 
@@ -47,7 +61,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> UpdateMatch([FromRoute] Guid matchId, [FromBody] CreateMatchVm body)
         {
-            var resultDto = await _matchUseCase.UpdateMatch(matchId, _mapper.Map<CreateMatchDto>(body));
+            var resultDto = await _updateMatchUseCase.ExecuteAsync(matchId, _mapper.Map<CreateMatchDto>(body));
             return Created("", ApiResponse<MatchInfoResponse>.SuccessResponse("", StatusCodes.Status200OK, _mapper.Map<MatchInfoResponse>(resultDto)));
         }
 
@@ -57,7 +71,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> GetMatches([FromQuery] GetMatchFilterVm body)
         {
-            var resultDto = await _matchUseCase.GetMatch(_mapper.Map<GetMatchFilterDto>(body));
+            var resultDto = await _getMatchesUseCase.ExecuteAsync(_mapper.Map<GetMatchFilterDto>(body));
             return Ok(ApiResponse<PaginatedResultResponse<MatchInfoResponse>>.SuccessResponse(
                 "",
                 StatusCodes.Status200OK,
@@ -70,7 +84,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> GetMatch([FromRoute] Guid matchId)
         {
-            var resultDto = await _matchUseCase.GetMatch(matchId);
+            var resultDto = await _getMatchByIdUseCase.ExecuteAsync(matchId);
             return Ok(ApiResponse<MatchInfoResponse>.SuccessResponse("", StatusCodes.Status200OK, _mapper.Map<MatchInfoResponse>(resultDto)));
         }
 
@@ -81,7 +95,7 @@ namespace Golazo.Backend.Presentation.Controllers
         [MapToApiVersion(1)]
         public async Task<IActionResult> DeleteMatch([FromRoute] Guid matchId)
         {
-            await _matchUseCase.DeleteMatch(matchId);
+            await _deleteMatchUseCase.ExecuteAsync(matchId);
             return NoContent();
         }
     }

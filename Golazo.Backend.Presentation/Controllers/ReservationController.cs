@@ -1,7 +1,7 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces;
+using Golazo.Backend.Application.Interfaces.UseCases.Reservations;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -16,12 +16,23 @@ namespace Golazo.Backend.Presentation.Controllers
     [Route("api/v{v:apiVersion}/[controller]")]
     public class ReservationController : ControllerBase
     {
-        private readonly IReservationUseCase _reservationUseCase;
+        private readonly ICreateReservationUseCase _createReservationUseCase;
+        private readonly ICancelReservationUseCase _cancelReservationUseCase;
+        private readonly IGetReservationsUseCase _getReservationsUseCase;
+        private readonly IGetReservationByIdUseCase _getReservationByIdUseCase;
         private readonly IMapper _mapper;
 
-        public ReservationController(IReservationUseCase reservationUseCase, IMapper mapper)
+        public ReservationController(
+            ICreateReservationUseCase createReservationUseCase,
+            ICancelReservationUseCase cancelReservationUseCase,
+            IGetReservationsUseCase getReservationsUseCase,
+            IGetReservationByIdUseCase getReservationByIdUseCase,
+            IMapper mapper)
         {
-            _reservationUseCase = reservationUseCase;
+            _createReservationUseCase = createReservationUseCase;
+            _cancelReservationUseCase = cancelReservationUseCase;
+            _getReservationsUseCase = getReservationsUseCase;
+            _getReservationByIdUseCase = getReservationByIdUseCase;
             _mapper = mapper;
         }
 
@@ -36,7 +47,7 @@ namespace Golazo.Backend.Presentation.Controllers
             Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var createReservationDto = _mapper.Map<CreateReservationDto>(body);
             createReservationDto.UserId = userId;
-            var resultDto = await _reservationUseCase.CreateNewReservaion(createReservationDto);
+            var resultDto = await _createReservationUseCase.ExecuteAsync(createReservationDto);
             return Created("", ApiResponse<ReservationInfoResponse>.SuccessResponse("", StatusCodes.Status201Created, _mapper.Map<ReservationInfoResponse>(resultDto)));
         }
 
@@ -47,7 +58,7 @@ namespace Golazo.Backend.Presentation.Controllers
         public async Task<IActionResult> CancelReservation([FromRoute] Guid id)
         {
             Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            await _reservationUseCase.CancelReservation(userId, id);
+            await _cancelReservationUseCase.ExecuteAsync(userId, id);
             return NoContent();
         }
 
@@ -60,7 +71,7 @@ namespace Golazo.Backend.Presentation.Controllers
         public async Task<IActionResult> GetReservation([FromQuery] ReservationFilterVm body)
         {
             Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var resultDto = await _reservationUseCase.GetReservation(userId, _mapper.Map<ReservationFilterDto>(body));
+            var resultDto = await _getReservationsUseCase.ExecuteAsync(userId, _mapper.Map<ReservationFilterDto>(body));
             return Ok(ApiResponse<PaginatedResultResponse<ReservationInfoResponse>>.SuccessResponse(
                 "",
                 StatusCodes.Status200OK,
@@ -75,7 +86,7 @@ namespace Golazo.Backend.Presentation.Controllers
         public async Task<IActionResult> GetReservationById([FromRoute] Guid reservationId)
         {
             Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var resultDto = await _reservationUseCase.GetReservationById(userId, reservationId);
+            var resultDto = await _getReservationByIdUseCase.ExecuteAsync(userId, reservationId);
             return Ok(ApiResponse<ReservationInfoResponse>.SuccessResponse(
                 "",
                 StatusCodes.Status200OK,
