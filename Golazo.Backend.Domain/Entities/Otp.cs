@@ -9,7 +9,6 @@ namespace Golazo.Backend.Domain.Entities
         public OtpType Type { get; set; }
         public bool IsValid { get; set; } = true;
         public Guid UserId { get; set; }
-        public AppUser User { get; set; } = null!;
     }
 }
 

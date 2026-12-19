@@ -4,7 +4,7 @@ namespace Golazo.Backend.Application.Interfaces
 {
     public interface IJwtService
     {
-        string GenerateAuthToken(AppUser user);
+        string GenerateAuthToken(User user);
         string GenerateOtpToken(string email, string otp);
         string GeneratePasswordResetToken(string email);
         T ValidateToken<T>(string token);

@@ -6,8 +6,6 @@ using Golazo.Backend.Application.Utils;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Enums;
 using Golazo.Backend.Domain.Interfaces;
-using Golazo.Backend.Domain.Settings;
-using Microsoft.Extensions.Options;
 using System.Linq.Expressions;
 
 namespace Golazo.Backend.Application.UseCases
@@ -18,15 +16,15 @@ namespace Golazo.Backend.Application.UseCases
         private readonly IUserRepository _userRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IEmailService _emailService;
-        private readonly FrontendSettings _frontendSettings;
+        private readonly IFrontendSettings _frontendSettings;
 
-        public AdminUseCase(IMapper mapper, IUserRepository userRepository, IUnitOfWork unitOfWork, IEmailService emailService, IOptions<FrontendSettings> frontendOptions)
+        public AdminUseCase(IMapper mapper, IUserRepository userRepository, IUnitOfWork unitOfWork, IEmailService emailService, IFrontendSettings frontendSettings)
         {
             _mapper = mapper;
             _userRepository = userRepository;
             _unitOfWork = unitOfWork;
             _emailService = emailService;
-            _frontendSettings = frontendOptions.Value;
+            _frontendSettings = frontendSettings;
         }
 
         public async Task<PaginatedResultDto<UserInfoDto>> GetUnconfirmedAccount(UnconfirmedAccountFilterDto filter)
@@ -34,12 +32,12 @@ namespace Golazo.Backend.Application.UseCases
             List<Guid> userIds = new List<Guid>();
             if (filter.Role != null)
             {
-                List<AppUser> usersWithRole = await _userRepository.GetUserWithRole(filter.Role.ToString()!);
+                List<User> usersWithRole = await _userRepository.GetUserWithRole(filter.Role.ToString()!);
                 userIds = usersWithRole.Select(user => user.Id).ToList();
             }
 
 
-            Expression<Func<AppUser, bool>> predicate = u => (string.IsNullOrEmpty(filter.Email) || u.Email!.Contains(filter.Email)) &&
+            Expression<Func<User, bool>> predicate = u => (string.IsNullOrEmpty(filter.Email) || u.Email!.Contains(filter.Email)) &&
                 (string.IsNullOrEmpty(filter.UserName) || (u.UserName != null && u.UserName!.Contains(filter.UserName))) &&
                 (string.IsNullOrEmpty(filter.FirstName) || u.FirstName.Contains(filter.FirstName)) &&
                 (string.IsNullOrEmpty(filter.LastName) || u.LastName.Contains(filter.LastName)) &&
@@ -97,11 +95,11 @@ namespace Golazo.Backend.Application.UseCases
             List<Guid> userIds = new List<Guid>();
             if (filter.Role != null)
             {
-                List<AppUser> usersWithRole = await _userRepository.GetUserWithRole(filter.Role.ToString()!);
+                List<User> usersWithRole = await _userRepository.GetUserWithRole(filter.Role.ToString()!);
                 userIds = usersWithRole.Select(user => user.Id).ToList();
             }
 
-            Expression<Func<AppUser, bool>> predicate = u => (string.IsNullOrEmpty(filter.Email) || u.Email!.Contains(filter.Email)) &&
+            Expression<Func<User, bool>> predicate = u => (string.IsNullOrEmpty(filter.Email) || u.Email!.Contains(filter.Email)) &&
                 (string.IsNullOrEmpty(filter.UserName) || (u.UserName != null && u.UserName!.Contains(filter.UserName))) &&
                 (string.IsNullOrEmpty(filter.FirstName) || u.FirstName.Contains(filter.FirstName)) &&
                 (string.IsNullOrEmpty(filter.LastName) || u.LastName.Contains(filter.LastName)) &&

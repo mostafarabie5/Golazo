@@ -10,6 +10,5 @@
         public string PinNumber { get; set; } = null!;
         public Match Match { get; set; } = null!;
         public Seat Seat { get; set; } = null!;
-        public AppUser User { get; set; } = null!;
     }
 }

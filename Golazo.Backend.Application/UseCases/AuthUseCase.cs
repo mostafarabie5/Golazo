@@ -62,14 +62,14 @@ namespace Golazo.Backend.Application.UseCases
         }
         public async Task<SignUpDto> RegisterFanAsync(SignUpDto signUpDto)
         {
-            AppUser? user = await _userRepository.FindByEmailAsync(signUpDto.Email);
+            User? user = await _userRepository.FindByEmailAsync(signUpDto.Email);
 
             if (user != null)
             {
                 throw new BadHttpRequestException("The email is already in the system");
             }
 
-            user = _mapper.Map<AppUser>(signUpDto);
+            user = _mapper.Map<User>(signUpDto);
             await _userRepository.CreateNewUser(user, signUpDto.Password);
 
             await _userRepository.AddRolesAsync(user, UserRoles.Fan.ToString());
@@ -83,14 +83,14 @@ namespace Golazo.Backend.Application.UseCases
         }
         public async Task<SignUpDto> RegisterManagerAsync(SignUpDto signUpDto)
         {
-            AppUser? user = await _userRepository.FindByEmailAsync(signUpDto.Email);
+            User? user = await _userRepository.FindByEmailAsync(signUpDto.Email);
 
             if (user != null)
             {
                 throw new BadHttpRequestException("The email is already in the system");
             }
 
-            user = _mapper.Map<AppUser>(signUpDto);
+            user = _mapper.Map<User>(signUpDto);
             await _userRepository.CreateNewUser(user, signUpDto.Password);
 
             await _userRepository.AddRolesAsync(user, UserRoles.Manager.ToString());
@@ -98,7 +98,7 @@ namespace Golazo.Backend.Application.UseCases
         }
         public async Task<SuccessfulLoginUserDto> LoginUserAsync(LoginUserDto loginUserDto)
         {
-            AppUser? user = null;
+            User? user = null;
             if (loginUserDto.Email != null)
                 user = await _userRepository.FindByEmailAsync(loginUserDto.Email);
             else if (loginUserDto.UserName != null)

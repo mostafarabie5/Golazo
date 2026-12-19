@@ -4,11 +4,13 @@ using Golazo.Backend.Application.Services;
 using Golazo.Backend.Application.UseCases;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Interfaces;
-using Golazo.Backend.Domain.Settings;
-using Golazo.Backend.Infrastructure;
+using Golazo.Backend.Infrastructure.Settings;
+using Golazo.Backend.Infrastructure.Persistence;
 using Golazo.Backend.Infrastructure.Background;
-using Golazo.Backend.Infrastructure.Repositories;
-using Golazo.Backend.Infrastructure.Seeds;
+using Golazo.Backend.Infrastructure.Persistence.Repositories;
+using Golazo.Backend.Infrastructure.Persistence.Seeds;
+using Golazo.Backend.Infrastructure.Identity;
+using Golazo.Backend.Infrastructure.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
@@ -37,6 +39,7 @@ namespace Golazo.Backend.Runtime.Extensions
             services.AddSingleton<IBackgroundTaskQueue, BackgroundTaskQueue>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IJwtService, JwtService>();
+            services.AddSingleton<IFrontendSettings>(sp => sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<FrontendSettings>>().Value);
             services.AddHostedService<WorkerService>();
             services.AddSingleton<IGetMatchSeatsWebSocketHandler, GetMatchSeatsWebSocketHandler>();
         }

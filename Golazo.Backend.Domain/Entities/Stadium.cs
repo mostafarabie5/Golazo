@@ -1,5 +1,3 @@
-﻿using System.ComponentModel.DataAnnotations;
-
 namespace Golazo.Backend.Domain.Entities
 {
     public class Stadium : BaseEntity

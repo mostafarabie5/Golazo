@@ -14,7 +14,8 @@ namespace Golazo.Backend.Runtime.Mapping
             CreateMap<ReservationFilterVm, ReservationFilterDto>();
             CreateMap<CreateReservationDto, Reservation>();
 
-            CreateMap<Reservation, ReservationInfoDto>();
+            CreateMap<Reservation, ReservationInfoDto>()
+                .ForMember(d => d.User, o => o.Ignore());
             CreateMap<ReservationInfoDto, ReservationInfoResponse>();
             CreateMap<PaginatedResultDto<ReservationInfoDto>, PaginatedResultResponse<ReservationInfoResponse>>();
         }

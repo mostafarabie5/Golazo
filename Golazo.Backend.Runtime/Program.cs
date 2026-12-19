@@ -2,9 +2,11 @@
 using Golazo.Backend.Application.Interfaces;
 using Golazo.Backend.Application.Services;
 using Golazo.Backend.Application.Utils;
-using Golazo.Backend.Domain.Settings;
-using Golazo.Backend.Infrastructure;
-using Golazo.Backend.Infrastructure.Seeds;
+using Golazo.Backend.Infrastructure.Authentication;
+using Golazo.Backend.Infrastructure.Settings;
+using Golazo.Backend.Infrastructure.Persistence;
+using Golazo.Backend.Infrastructure.Persistence.Options;
+using Golazo.Backend.Infrastructure.Persistence.Seeds;
 using Golazo.Backend.Presentation.Controllers;
 using Golazo.Backend.Presentation.Middlewares;
 using Golazo.Backend.Runtime.Extensions;

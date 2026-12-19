@@ -92,11 +92,12 @@ namespace Golazo.Backend.Application.UseCases
 
             reservation.Match = match;
             reservation.Seat = seat;
-            reservation.User = user;
 
             await _wsHandler.BroadcastSeatsAsync(reservation.MatchId, _serviceProvider);
 
-            return _mapper.Map<ReservationInfoDto>(reservation);
+            var createdDto = _mapper.Map<ReservationInfoDto>(reservation);
+            createdDto.User = _mapper.Map<UserInfoDto>(user);
+            return createdDto;
         }
         public async Task CancelReservation(Guid userId, Guid id)
         {
@@ -126,8 +127,7 @@ namespace Golazo.Backend.Application.UseCases
                 r=>r.Match.Stadium,
                 r=>r.Match.Referee,
                 r=>r.Match.Linesman1,
-                r=>r.Match.Linesman2,
-                r=>r.User
+                r=>r.Match.Linesman2
             };
 
             Expression<Func<Reservation, bool>> predicate = r => r.UserId == userId;
@@ -140,9 +140,13 @@ namespace Golazo.Backend.Application.UseCases
 
             int totalCount = await _reservationRepository.GetCount(predicate);
 
+            var userDto = _mapper.Map<UserInfoDto>(await _userRepository.FindByIdAsync(userId) ?? throw new NotFoundException("User"));
+            var items = _mapper.Map<List<ReservationInfoDto>>(reservations);
+            items.ForEach(i => i.User = userDto);
+
             return new PaginatedResultDto<ReservationInfoDto>
             {
-                Items = _mapper.Map<List<ReservationInfoDto>>(reservations),
+                Items = items,
                 PageIndex = filter.Page,
                 PageSize = filter.Count,
                 TotalCount = totalCount
@@ -159,15 +163,16 @@ namespace Golazo.Backend.Application.UseCases
                 r=>r.Match.Stadium,
                 r=>r.Match.Referee,
                 r=>r.Match.Linesman1,
-                r=>r.Match.Linesman2,
-                r=>r.User
+                r=>r.Match.Linesman2
             };
 
             var reservation = await _reservationRepository.FindOneAsync(
                 predicate: r => r.Id == reservationId && r.UserId == userId,
                 includes: includes) ?? throw new NotFoundException("Reservation");
 
-            return _mapper.Map<ReservationInfoDto>(reservation);
+            var dto = _mapper.Map<ReservationInfoDto>(reservation);
+            dto.User = _mapper.Map<UserInfoDto>(await _userRepository.FindByIdAsync(userId) ?? throw new NotFoundException("User"));
+            return dto;
         }
     }
 }

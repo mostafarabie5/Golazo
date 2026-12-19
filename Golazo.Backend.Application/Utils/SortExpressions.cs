@@ -6,7 +6,7 @@ namespace Golazo.Backend.Application.Utils
 {
     public static class SortExpressions
     {
-        public static Expression<Func<AppUser, object>> OrderUnconfirmedAccount(UnconfirmedOrderBy? orderBy)
+        public static Expression<Func<User, object>> OrderUnconfirmedAccount(UnconfirmedOrderBy? orderBy)
         {
             return orderBy switch
             {

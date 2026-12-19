@@ -25,7 +25,7 @@ namespace Golazo.Backend.Application.UseCases
 
         public async Task<UserInfoDto> UpdateUserInfo(Guid userId, UpdateUserInfoDto updateUserInfoDto)
         {
-            var user = await _userRepository.FindOneAsync(predicate: u => u.Id == userId, tracking: true) ?? throw new NotFoundException("User");
+            var user = await _userRepository.FindByIdAsync(userId) ?? throw new NotFoundException("User");
 
             user.FirstName = updateUserInfoDto.FirstName;
             user.LastName = updateUserInfoDto.LastName;
@@ -34,6 +34,7 @@ namespace Golazo.Backend.Application.UseCases
             user.City = updateUserInfoDto.City;
             user.Address = updateUserInfoDto.Address;
 
+            _userRepository.Update(user);
             await _unitOfWork.SaveChangesAsync();
             return _mapper.Map<UserInfoDto>(user);
         }
