@@ -1,13 +1,16 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces.UseCases.Linesmen;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using Golazo.Backend.Application.UseCases.Linesmen.CreateLinesman;
+using Golazo.Backend.Application.UseCases.Linesmen.DeleteLinesman;
+using Golazo.Backend.Application.UseCases.Linesmen.GetLinesmanById;
+using Golazo.Backend.Application.UseCases.Linesmen.GetLinesmen;
 
 namespace Golazo.Backend.Presentation.Controllers
 {

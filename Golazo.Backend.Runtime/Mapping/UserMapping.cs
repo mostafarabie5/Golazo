@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Presentation.ViewModels;
+using Golazo.Backend.Application.UseCases.Users.UpdateUserInfo;
 
 namespace Golazo.Backend.Runtime.Mapping
 {

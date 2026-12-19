@@ -1,5 +1,4 @@
 ﻿using Asp.Versioning;
-using Golazo.Backend.Application.Interfaces.UseCases.Auth;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Golazo.Backend.Presentation.ViewModels;
@@ -10,6 +9,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Authorization;
 using Golazo.Backend.Presentation.ViewModels.Auth;
+using Golazo.Backend.Application.UseCases.Auth.ConfirmEmail;
+using Golazo.Backend.Application.UseCases.Auth.LoginUser;
+using Golazo.Backend.Application.UseCases.Auth.RegisterFan;
+using Golazo.Backend.Application.UseCases.Auth.RegisterManager;
+using Golazo.Backend.Application.UseCases.Auth.ResendVerificationEmail;
 
 namespace Golazo.Backend.Presentation.Controllers
 {

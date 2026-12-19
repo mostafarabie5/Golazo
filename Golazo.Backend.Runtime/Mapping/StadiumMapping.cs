@@ -1,9 +1,10 @@
 ﻿using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Dtos.Stadium;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
+using Golazo.Backend.Application.UseCases.Stadiums.CreateStadium;
+using Golazo.Backend.Application.UseCases.Stadiums.GetStadiums;
 
 namespace Golazo.Backend.Runtime.Mapping
 {

@@ -1,13 +1,16 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces.UseCases.Teams;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using Golazo.Backend.Application.UseCases.Teams.CreateTeam;
+using Golazo.Backend.Application.UseCases.Teams.DeleteTeam;
+using Golazo.Backend.Application.UseCases.Teams.GetTeamById;
+using Golazo.Backend.Application.UseCases.Teams.GetTeams;
 
 namespace Golazo.Backend.Presentation.Controllers
 {

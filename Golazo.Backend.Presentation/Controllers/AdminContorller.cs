@@ -1,13 +1,16 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces.UseCases.Admin;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using Golazo.Backend.Application.UseCases.Admin.ConfirmAccount;
+using Golazo.Backend.Application.UseCases.Admin.DeleteUser;
+using Golazo.Backend.Application.UseCases.Admin.GetUnconfirmedAccounts;
+using Golazo.Backend.Application.UseCases.Admin.GetUsers;
 
 namespace Golazo.Backend.Presentation.Controllers
 {

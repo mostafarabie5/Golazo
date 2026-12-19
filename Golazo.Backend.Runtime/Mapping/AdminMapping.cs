@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Presentation.ViewModels;
+using Golazo.Backend.Application.UseCases.Admin.GetUnconfirmedAccounts;
+using Golazo.Backend.Application.UseCases.Admin.GetUsers;
 
 namespace Golazo.Backend.Runtime.Mapping
 {

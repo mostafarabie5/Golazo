@@ -3,6 +3,8 @@ using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Presentation.ViewModels;
 using Golazo.Backend.Presentation.Responses;
+using Golazo.Backend.Application.UseCases.Teams.GetTeams;
+using Golazo.Backend.Application.UseCases.Teams.CreateTeam;
 
 namespace Golazo.Backend.Runtime.Mapping
 {

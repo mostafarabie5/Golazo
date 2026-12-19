@@ -3,6 +3,8 @@ using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
+using Golazo.Backend.Application.UseCases.Linesmen.CreateLinesman;
+using Golazo.Backend.Application.UseCases.Linesmen.GetLinesmen;
 
 namespace Golazo.Backend.Runtime.Mapping
 {

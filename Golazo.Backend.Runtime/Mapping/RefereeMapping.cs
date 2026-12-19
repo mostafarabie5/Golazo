@@ -3,6 +3,8 @@ using Golazo.Backend.Application.Dtos;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
+using Golazo.Backend.Application.UseCases.Referees.CreateReferee;
+using Golazo.Backend.Application.UseCases.Referees.GetReferees;
 
 namespace Golazo.Backend.Runtime.Mapping
 {

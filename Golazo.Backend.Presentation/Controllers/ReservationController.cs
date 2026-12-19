@@ -1,13 +1,16 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces.UseCases.Reservations;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Golazo.Backend.Application.UseCases.Reservations.CancelReservation;
+using Golazo.Backend.Application.UseCases.Reservations.CreateReservation;
+using Golazo.Backend.Application.UseCases.Reservations.GetReservationById;
+using Golazo.Backend.Application.UseCases.Reservations.GetReservations;
 
 namespace Golazo.Backend.Presentation.Controllers
 {

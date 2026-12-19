@@ -1,13 +1,16 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Interfaces.UseCases.Referees;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using Golazo.Backend.Application.UseCases.Referees.CreateReferee;
+using Golazo.Backend.Application.UseCases.Referees.DeleteReferee;
+using Golazo.Backend.Application.UseCases.Referees.GetRefereeById;
+using Golazo.Backend.Application.UseCases.Referees.GetReferees;
 
 namespace Golazo.Backend.Presentation.Controllers
 {

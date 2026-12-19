@@ -1,14 +1,16 @@
 ﻿using Asp.Versioning;
 using AutoMapper;
 using Golazo.Backend.Application.Dtos;
-using Golazo.Backend.Application.Dtos.Stadium;
-using Golazo.Backend.Application.Interfaces.UseCases.Stadiums;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using Golazo.Backend.Application.UseCases.Stadiums.CreateStadium;
+using Golazo.Backend.Application.UseCases.Stadiums.DeleteStadium;
+using Golazo.Backend.Application.UseCases.Stadiums.GetStadiumById;
+using Golazo.Backend.Application.UseCases.Stadiums.GetStadiums;
 
 namespace Golazo.Backend.Presentation.Controllers
 {
