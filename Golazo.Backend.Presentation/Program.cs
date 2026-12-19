@@ -24,22 +24,9 @@ builder.Configuration.AddEnvironmentVariables();
 
 #region Serilog
 
-Log.Logger = new LoggerConfiguration()
-    .MinimumLevel.Information()
-    .Enrich.FromLogContext()
-    .Enrich.WithCorrelationId()
-    .WriteTo.Async(a => a.Console(
-    outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] [RequestId: {CorrelationId}] {Message:lj}{NewLine}{Exception}")
-    )
-    .WriteTo.Async(a => a.File(
-    $"logs/{DateTime.Now.ToString("yyyy-MM-dd")}.txt",
-    rollingInterval: RollingInterval.Day,
-    outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] [RequestId: {CorrelationId}] {Message:lj}{NewLine}{Exception}"),
-    blockWhenFull: true
-    )
-    .CreateLogger();
-
-builder.Host.UseSerilog();
+builder.Host.UseSerilog((context, services, loggerConfiguration) => loggerConfiguration
+    .ReadFrom.Configuration(context.Configuration)
+    .ReadFrom.Services(services));
 
 #endregion
 

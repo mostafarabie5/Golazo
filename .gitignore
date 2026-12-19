@@ -4,3 +4,5 @@
 */obj
 Golazo.Backend.Presentation/.env
 Golazo.Backend.Presentation/logs
+Golazo.Backend.Presentation/appsettings.json
+Golazo.Backend.Presentation/appsettings.Development.json
