@@ -2,7 +2,7 @@
 using Golazo.Backend.Application.Interfaces;
 using Golazo.Backend.Infrastructure.Email;
 using Golazo.Backend.Infrastructure.WebSockets;
-using Golazo.Backend.Application.UseCases;
+using Golazo.Backend.Application.Exceptions;
 using Golazo.Backend.Domain.Entities;
 using Golazo.Backend.Domain.Interfaces;
 using Golazo.Backend.Infrastructure.Settings;
@@ -25,16 +25,17 @@ namespace Golazo.Backend.Runtime.Extensions
     {
         public static void RegisterUseCases(this IServiceCollection services)
         {
-            services.AddScoped<IAuthUseCase, AuthUseCase>();
-            services.AddScoped<IAdminUseCase, AdminUseCase>();
-            services.AddScoped<IRefereeUseCase, RefereeUseCase>();
-            services.AddScoped<ILinesmanUseCase, LinesmanUseCase>();
-            services.AddScoped<IStadiumUseCase, StadiumUseCase>();
-            services.AddScoped<IUserUseCase, UserUseCase>();
-            services.AddScoped<ITeamUseCase, TeamUseCase>();
-            services.AddScoped<IMatchUseCase, MatchUseCase>();
-            services.AddScoped<ISeatUseCase, SeatUseCase>();
-            services.AddScoped<IReservationUseCase, ReservationUseCase>();
+            var useCaseTypes = typeof(NotFoundException).Assembly.GetTypes()
+                .Where(t => t is { IsClass: true, IsAbstract: false }
+                    && t.Namespace!.StartsWith("Golazo.Backend.Application.UseCases")
+                    && t.Name.EndsWith("UseCase"));
+
+            foreach (var implementation in useCaseTypes)
+            {
+                var contract = implementation.GetInterface($"I{implementation.Name}")
+                    ?? throw new InvalidOperationException($"{implementation.Name} must implement I{implementation.Name}.");
+                services.AddScoped(contract, implementation);
+            }
         }
         public static void RegisterServices(this IServiceCollection services)
         {
