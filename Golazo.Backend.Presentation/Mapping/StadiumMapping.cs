@@ -6,7 +6,7 @@ using Golazo.Backend.Presentation.ViewModels;
 using Golazo.Backend.Application.UseCases.Stadiums.CreateStadium;
 using Golazo.Backend.Application.UseCases.Stadiums.GetStadiums;
 
-namespace Golazo.Backend.Runtime.Mapping
+namespace Golazo.Backend.Presentation.Mapping
 {
     public class StadiumMapping : Profile
     {

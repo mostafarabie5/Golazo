@@ -2,5 +2,5 @@
 .github/
 */bin
 */obj
-Golazo.Backend.Runtime/.env
-Golazo.Backend.Runtime/Logs
+Golazo.Backend.Presentation/.env
+Golazo.Backend.Presentation/logs

@@ -6,7 +6,7 @@ using Golazo.Backend.Presentation.ViewModels;
 using Golazo.Backend.Application.UseCases.Auth.ConfirmEmail;
 using Golazo.Backend.Application.UseCases.Auth.LoginUser;
 
-namespace Golazo.Backend.Runtime.Mapping
+namespace Golazo.Backend.Presentation.Mapping
 {
     public class AppUserMapping : Profile
     {

@@ -11,8 +11,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Golazo.Backend.Infrastructu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Golazo.Backend.Presentation", "Golazo.Backend.Presentation\Golazo.Backend.Presentation.csproj", "{7ED57915-3195-3B6D-DD41-A58FFAE1B251}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Golazo.Backend.Runtime", "Golazo.Backend.Runtime\Golazo.Backend.Runtime.csproj", "{65FB8961-F293-A167-36E4-1D8746417FB0}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,10 +33,6 @@ Global
 		{7ED57915-3195-3B6D-DD41-A58FFAE1B251}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7ED57915-3195-3B6D-DD41-A58FFAE1B251}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7ED57915-3195-3B6D-DD41-A58FFAE1B251}.Release|Any CPU.Build.0 = Release|Any CPU
-		{65FB8961-F293-A167-36E4-1D8746417FB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{65FB8961-F293-A167-36E4-1D8746417FB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{65FB8961-F293-A167-36E4-1D8746417FB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{65FB8961-F293-A167-36E4-1D8746417FB0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

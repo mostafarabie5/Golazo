@@ -6,7 +6,7 @@ using Golazo.Backend.Presentation.ViewModels;
 using Golazo.Backend.Application.UseCases.Referees.CreateReferee;
 using Golazo.Backend.Application.UseCases.Referees.GetReferees;
 
-namespace Golazo.Backend.Runtime.Mapping
+namespace Golazo.Backend.Presentation.Mapping
 {
     public class RefereeMapping : Profile
     {

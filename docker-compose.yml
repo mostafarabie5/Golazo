@@ -4,7 +4,7 @@ services:
     build: .
     ports: 
       - "8080:8080"
-    env_file: /Golazo.Backend.Runtime/.env
+    env_file: /Golazo.Backend.Presentation/.env
     environment:
     - ASPNETCORE_ENVIRONMENT=Development
     depends_on:
@@ -14,7 +14,7 @@ services:
   db:
     image: postgres:latest
     restart: always
-    env_file: /Golazo.Backend.Runtime/.env
+    env_file: /Golazo.Backend.Presentation/.env
     healthcheck:
       test: ["CMD-SHELL", "pg_isready"]
       interval: 10s

@@ -6,7 +6,7 @@ using Golazo.Backend.Presentation.ViewModels;
 using Golazo.Backend.Application.UseCases.Linesmen.CreateLinesman;
 using Golazo.Backend.Application.UseCases.Linesmen.GetLinesmen;
 
-namespace Golazo.Backend.Runtime.Mapping
+namespace Golazo.Backend.Presentation.Mapping
 {
     public class LinesmanMapping : Profile
     {

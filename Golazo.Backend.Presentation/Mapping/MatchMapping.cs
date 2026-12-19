@@ -5,7 +5,7 @@ using Golazo.Backend.Presentation.ViewModels;
 using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Application.UseCases.Matches.GetMatches;
 
-namespace Golazo.Backend.Runtime.Mapping
+namespace Golazo.Backend.Presentation.Mapping
 {
     public class MatchMapping : Profile
     {

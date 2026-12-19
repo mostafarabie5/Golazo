@@ -1,23 +1,16 @@
 ﻿using DotNetEnv;
-using Golazo.Backend.Application.Interfaces;
-using Golazo.Backend.Infrastructure.Email;
 using Golazo.Backend.Infrastructure.WebSockets;
 using Golazo.Backend.Application.Utils;
-using Golazo.Backend.Infrastructure.Authentication;
-using Golazo.Backend.Infrastructure.Settings;
 using Golazo.Backend.Infrastructure.Persistence;
-using Golazo.Backend.Infrastructure.Persistence.Options;
 using Golazo.Backend.Infrastructure.Persistence.Seeds;
 using Golazo.Backend.Application;
 using Golazo.Backend.Infrastructure;
 using Golazo.Backend.Presentation.Controllers;
 using Golazo.Backend.Presentation.Extensions;
 using Golazo.Backend.Presentation.Middlewares;
-using Golazo.Backend.Runtime.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using Serilog;
-using System.Reflection;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -64,7 +57,6 @@ builder.Services.RegisterMappingProfiles();
 builder.Services.AddControllers()
     .AddXmlSerializerFormatters()
     .AddApiErrorResponses()
-    .AddApplicationPart(typeof(AuthController).GetTypeInfo().Assembly)
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());

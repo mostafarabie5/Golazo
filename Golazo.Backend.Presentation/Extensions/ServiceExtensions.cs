@@ -1,6 +1,6 @@
 using Asp.Versioning;
 
-namespace Golazo.Backend.Runtime.Extensions
+namespace Golazo.Backend.Presentation.Extensions
 {
     public static class ServiceExtensions
     {

@@ -6,7 +6,7 @@ using Golazo.Backend.Presentation.Responses;
 using Golazo.Backend.Application.UseCases.Teams.GetTeams;
 using Golazo.Backend.Application.UseCases.Teams.CreateTeam;
 
-namespace Golazo.Backend.Runtime.Mapping
+namespace Golazo.Backend.Presentation.Mapping
 {
     public class TeamMapping : Profile
     {

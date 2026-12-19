@@ -6,7 +6,7 @@ using Golazo.Backend.Presentation.ViewModels;
 using Golazo.Backend.Application.UseCases.Reservations.CreateReservation;
 using Golazo.Backend.Application.UseCases.Reservations.GetReservations;
 
-namespace Golazo.Backend.Runtime.Mapping
+namespace Golazo.Backend.Presentation.Mapping
 {
     public class ReservationMapping : Profile
     {
