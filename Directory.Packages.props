@@ -1,0 +1,33 @@
+<Project>
+
+	<PropertyGroup>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageVersion Include="Asp.Versioning.Mvc" Version="8.1.0" />
+		<PackageVersion Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.0" />
+		<PackageVersion Include="AutoMapper" Version="15.0.1" />
+		<PackageVersion Include="BCrypt.Net-Next" Version="4.0.3" />
+		<PackageVersion Include="DotNetEnv" Version="3.1.1" />
+		<PackageVersion Include="MailKit" Version="4.13.0" />
+		<PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.8" />
+		<PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.19" />
+		<PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.8" />
+		<PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.8" />
+		<PackageVersion Include="Microsoft.EntityFrameworkCore.Proxies" Version="9.0.8" />
+		<PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.8" />
+		<PackageVersion Include="Microsoft.Extensions.Identity.Stores" Version="8.0.19" />
+		<PackageVersion Include="MimeKit" Version="4.13.0" />
+		<PackageVersion Include="Npgsql" Version="9.0.3" />
+		<PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+		<PackageVersion Include="Serilog.AspNetCore" Version="9.0.0" />
+		<PackageVersion Include="Serilog.Enrichers.CorrelationId" Version="3.0.1" />
+		<PackageVersion Include="Serilog.Sinks.Async" Version="2.1.0" />
+		<PackageVersion Include="Serilog.Sinks.Console" Version="6.0.1-dev-00953" />
+		<PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+		<PackageVersion Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+		<PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.14.0" />
+	</ItemGroup>
+
+</Project>
