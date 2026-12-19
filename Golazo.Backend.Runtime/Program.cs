@@ -9,6 +9,7 @@ using Golazo.Backend.Infrastructure.Persistence;
 using Golazo.Backend.Infrastructure.Persistence.Options;
 using Golazo.Backend.Infrastructure.Persistence.Seeds;
 using Golazo.Backend.Presentation.Controllers;
+using Golazo.Backend.Presentation.Extensions;
 using Golazo.Backend.Presentation.Middlewares;
 using Golazo.Backend.Runtime.Extensions;
 using Microsoft.EntityFrameworkCore;
@@ -86,6 +87,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 # region Register Controllers
 builder.Services.AddControllers()
     .AddXmlSerializerFormatters()
+    .AddApiErrorResponses()
     .AddApplicationPart(typeof(AuthController).GetTypeInfo().Assembly)
     .AddJsonOptions(options =>
     {
@@ -188,6 +190,7 @@ app.UseSwaggerUI(c =>
 });
 //}
 
+app.UseApiStatusCodePages();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();
 
