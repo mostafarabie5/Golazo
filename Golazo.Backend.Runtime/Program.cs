@@ -8,6 +8,7 @@ using Golazo.Backend.Infrastructure.Settings;
 using Golazo.Backend.Infrastructure.Persistence;
 using Golazo.Backend.Infrastructure.Persistence.Options;
 using Golazo.Backend.Infrastructure.Persistence.Seeds;
+using Golazo.Backend.Application;
 using Golazo.Backend.Infrastructure;
 using Golazo.Backend.Presentation.Controllers;
 using Golazo.Backend.Presentation.Extensions;
@@ -51,8 +52,7 @@ builder.Host.UseSerilog();
 
 builder.Services.RegisterApiVersioning();
 
-builder.Services.RegisterUseCases();
-builder.Services.RegisterApplicationServices();
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 

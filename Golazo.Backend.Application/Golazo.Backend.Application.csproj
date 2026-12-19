@@ -8,6 +8,7 @@
 		<PackageReference Include="AutoMapper" />
 		<PackageReference Include="Swashbuckle.AspNetCore" />
 		<PackageReference Include="BCrypt.Net-Next" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
 	</ItemGroup>
 
 
