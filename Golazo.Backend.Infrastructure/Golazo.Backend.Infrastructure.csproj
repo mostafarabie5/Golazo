@@ -24,10 +24,5 @@
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="9.0.8" />
 	</ItemGroup>
 
-	<PropertyGroup>
-		<TargetFramework>net9.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-	</PropertyGroup>
 
 </Project>
