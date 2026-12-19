@@ -1,8 +1,9 @@
+using Golazo.Backend.Domain.Common;
 using Golazo.Backend.Domain.Enums;
 
 namespace Golazo.Backend.Domain.Entities
 {
-    public class Otp : BaseEntity
+    public class Otp : AuditableEntity
     {
         public string Code { get; set; } = null!;
         public DateTimeOffset ExpireAt { get; set; }

@@ -1,6 +1,7 @@
+using Golazo.Backend.Domain.Common;
 ﻿namespace Golazo.Backend.Domain.Entities
 {
-    public class Seat : BaseEntity
+    public class Seat : AuditableEntity
     {
         public int RowNumber { get; set; }
         public int SeatNumber { get; set; }

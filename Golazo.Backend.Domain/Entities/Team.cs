@@ -1,6 +1,7 @@
+using Golazo.Backend.Domain.Common;
 ﻿namespace Golazo.Backend.Domain.Entities
 {
-    public class Team : BaseEntity
+    public class Team : AuditableEntity
     {
         public string Name { get; set; } = null!;
         public string? Logo { get; set; }

@@ -1,6 +1,7 @@
+using Golazo.Backend.Domain.Common;
 ﻿namespace Golazo.Backend.Domain.Entities
 {
-    public class Reservation : BaseEntity
+    public class Reservation : AuditableEntity
     {
         public Guid MatchId { get; set; }
         public Guid SeatId { get; set; }

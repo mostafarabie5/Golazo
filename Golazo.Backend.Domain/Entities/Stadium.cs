@@ -1,6 +1,7 @@
+using Golazo.Backend.Domain.Common;
 namespace Golazo.Backend.Domain.Entities
 {
-    public class Stadium : BaseEntity
+    public class Stadium : AuditableEntity
     {
         public string Name { get; set; } = null!;
         public int NumberOfRows { get; set; }
